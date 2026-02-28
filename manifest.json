@@ -1,0 +1,17 @@
+{
+  "name": "Ritmo — Cronobiologia Pessoal",
+  "short_name": "Ritmo",
+  "description": "Descubra seu ritmo biológico único em 30 dias. Baseado em cronobiologia real.",
+  "start_url": "/ritmo/index.html",
+  "scope": "/ritmo/",
+  "display": "standalone",
+  "background_color": "#f0f2fa",
+  "theme_color": "#2c3e7a",
+  "orientation": "portrait",
+  "lang": "pt-BR",
+  "icons": [
+    {"src":"https://olhatudorama-alt.github.io/ritmo/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"https://olhatudorama-alt.github.io/ritmo/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ],
+  "categories": ["health","lifestyle","productivity"]
+}

@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ritmo — Cronobiologia Pessoal</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2c3e7a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f2fa;
+  --white: #ffffff;
+  --border: #d0d8f0;
+  --text: #141a36;
+  --muted: #7080a8;
+  --accent: #2c3e7a;
+  --accent-soft: #dde3f8;
+  --accent2: #5b4fcf;
+  --safe: #1e8449;
+  --safe-bg: #eafaf1;
+  --warn: #b7770d;
+  --warn-bg: #fef9ee;
+  --danger: #c0392b;
+  --danger-bg: #fdedec;
+  --shadow: 0 2px 16px rgba(44,62,122,0.10);
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: 'DM Sans', sans-serif; font-size: 16px;
+  min-height: 100vh; padding-bottom: 120px; line-height: 1.6;
+  overscroll-behavior: none;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--accent); padding: 15px 20px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.logo-mark {
+  width: 36px; height: 36px; background: rgba(255,255,255,0.2);
+  border-radius: 10px; display: flex; align-items: center;
+  justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+}
+.logo-text h1 { color: white; font-family: 'DM Serif Display', serif; font-size: 1.2rem; line-height: 1; }
+.logo-text p { color: rgba(255,255,255,0.7); font-size: 0.65rem; }
+.header-dia {
+  margin-left: auto; color: rgba(255,255,255,0.9);
+  font-size: 0.72rem; font-weight: 600; text-align: right; line-height: 1.3;
+}
+
+/* ── MAIN ── */
+main { max-width: 560px; margin: 0 auto; padding: 16px; }
+
+/* ── ONBOARDING ── */
+#tela-onboarding {
+  position: fixed; inset: 0; background: var(--accent);
+  z-index: 500; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 32px 24px;
+}
+.ob-slide { display: none; text-align: center; max-width: 380px; animation: fadeIn 0.4s ease; }
+.ob-slide.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.ob-icon { font-size: 4rem; margin-bottom: 20px; }
+.ob-title {
+  font-family: 'DM Serif Display', serif; font-size: 1.9rem;
+  color: white; line-height: 1.2; margin-bottom: 14px;
+}
+.ob-title em { font-style: italic; color: rgba(255,255,255,0.8); }
+.ob-text { color: rgba(255,255,255,0.85); font-size: 1rem; line-height: 1.6; margin-bottom: 28px; }
+.ob-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 28px; }
+.ob-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); transition: all 0.3s; }
+.ob-dot.active { background: white; width: 24px; border-radius: 4px; }
+.btn-ob {
+  padding: 16px 40px; background: white; border: none;
+  border-radius: 50px; font-family: 'DM Sans', sans-serif;
+  font-size: 1rem; font-weight: 700; color: var(--accent);
+  cursor: pointer; transition: transform 0.2s;
+}
+.btn-ob:hover { transform: scale(1.03); }
+.btn-ob-ghost {
+  margin-top: 14px; background: none; border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: 50px; padding: 11px 32px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem; font-weight: 600; color: rgba(255,255,255,0.8);
+  cursor: pointer; display: block; margin-left: auto; margin-right: auto;
+}
+
+/* ── QUESTIONÁRIO ── */
+#tela-quiz {
+  position: fixed; inset: 0; background: var(--bg);
+  z-index: 400; overflow-y: auto; display: none; padding-bottom: 40px;
+}
+.quiz-header {
+  background: var(--accent); padding: 20px 24px 24px;
+  text-align: center;
+}
+.quiz-header h2 { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: white; margin-bottom: 4px; }
+.quiz-header p { color: rgba(255,255,255,0.75); font-size: 0.82rem; }
+.quiz-progress { max-width: 400px; margin: 12px auto 0; background: rgba(255,255,255,0.2); border-radius: 10px; height: 6px; overflow: hidden; }
+.quiz-progress-bar { height: 100%; background: white; border-radius: 10px; transition: width 0.4s ease; }
+.quiz-body { max-width: 480px; margin: 0 auto; padding: 24px 20px; }
+.quiz-pergunta {
+  display: none; animation: fadeIn 0.35s ease;
+}
+.quiz-pergunta.active { display: block; }
+.quiz-num { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.quiz-q { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--text); margin-bottom: 20px; line-height: 1.3; }
+.quiz-opcoes { display: flex; flex-direction: column; gap: 10px; }
+.quiz-op {
+  padding: 15px 18px; background: var(--white);
+  border: 2px solid var(--border); border-radius: 14px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  font-weight: 500; color: var(--text); cursor: pointer;
+  transition: all 0.2s; text-align: left; display: flex; align-items: center; gap: 12px;
+}
+.quiz-op:hover { border-color: var(--accent); background: var(--accent-soft); }
+.quiz-op.selected { border-color: var(--accent); background: var(--accent); color: white; }
+.quiz-op-icon { font-size: 1.3rem; flex-shrink: 0; }
+.quiz-nav { display: flex; gap: 10px; margin-top: 24px; }
+.btn-quiz-ant {
+  padding: 13px 20px; background: transparent; border: 1.5px solid var(--border);
+  border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  font-weight: 600; color: var(--muted); cursor: pointer;
+}
+.btn-quiz-prox {
+  flex: 1; padding: 13px; background: var(--accent); border: none;
+  border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  font-weight: 700; color: white; cursor: pointer; transition: background 0.2s;
+}
+.btn-quiz-prox:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+
+/* ── RESULTADO QUIZ ── */
+#tela-resultado {
+  position: fixed; inset: 0; background: var(--bg);
+  z-index: 400; display: none; overflow-y: auto; padding-bottom: 40px;
+}
+.resultado-hero {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  padding: 40px 24px; text-align: center;
+}
+.resultado-emoji { font-size: 4.5rem; margin-bottom: 10px; }
+.resultado-tipo { font-family: 'DM Serif Display', serif; font-size: 2rem; color: white; margin-bottom: 4px; }
+.resultado-subtipo { color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.resultado-body { max-width: 480px; margin: 0 auto; padding: 24px 20px; }
+.resultado-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.resultado-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 12px; }
+.resultado-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 0.9rem; }
+.resultado-item:last-child { margin-bottom: 0; }
+.resultado-item .ri-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.resultado-aviso {
+  background: var(--warn-bg); border: 1px solid #f0d080;
+  border-radius: 12px; padding: 13px 16px;
+  font-size: 0.82rem; color: var(--warn); line-height: 1.5;
+  margin-bottom: 14px; text-align: center;
+}
+.btn-comecar {
+  width: 100%; padding: 17px; background: var(--accent); border: none;
+  border-radius: var(--radius); color: white; font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem; cursor: pointer; transition: background 0.2s;
+}
+.btn-comecar:hover { background: #1e2e6a; }
+
+/* ── CARD ── */
+.card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 18px;
+  margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--muted); margin-bottom: 14px;
+}
+
+/* ── STATUS DO DIA ── */
+.dia-status { display: flex; gap: 8px; margin-bottom: 14px; }
+.dia-bloco {
+  flex: 1; padding: 12px 8px; background: var(--bg);
+  border: 2px solid var(--border); border-radius: 12px; text-align: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.dia-bloco.feito { border-color: var(--safe); background: var(--safe-bg); }
+.dia-bloco.pendente { border-color: #f9ca74; background: var(--warn-bg); }
+.dia-bloco .db-icon { font-size: 1.4rem; margin-bottom: 3px; }
+.dia-bloco .db-label { font-size: 0.65rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.dia-bloco.feito .db-label { color: var(--safe); }
+.dia-bloco.pendente .db-label { color: var(--warn); }
+
+/* ── PROGRESSO ── */
+.prog-wrap { margin-bottom: 14px; }
+.prog-topo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.prog-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.prog-num { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+.prog-bar { background: var(--bg); border-radius: 10px; height: 10px; overflow: hidden; border: 1px solid var(--border); }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 10px; transition: width 0.6s ease; }
+
+/* ── CRONÓTIPO BADGE ── */
+.cronotipo-badge {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; background: linear-gradient(135deg, var(--accent-soft), #ede8ff);
+  border-radius: 14px; border: 1.5px solid var(--border);
+}
+.ct-emoji { font-size: 2rem; }
+.ct-nome { font-weight: 700; font-size: 0.95rem; color: var(--accent); }
+.ct-sub { font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
+.ct-link { margin-left: auto; font-size: 0.75rem; color: var(--accent); font-weight: 600; cursor: pointer; white-space: nowrap; }
+
+/* ── STREAK ── */
+.streak-wrap { display: flex; align-items: center; gap: 10px; }
+.streak-fire { font-size: 1.8rem; }
+.streak-num { font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.streak-label { font-size: 0.78rem; color: var(--muted); }
+
+/* ── BTN REGISTRO ── */
+.btn-registrar {
+  width: 100%; padding: 17px; background: var(--accent); border: none;
+  border-radius: var(--radius); color: white; font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem; cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.btn-registrar:hover { background: #1e2e6a; }
+.btn-registrar:active { transform: scale(0.98); }
+
+/* ── MODAL REGISTRO ── */
+.modal-bg {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6); z-index: 300;
+  align-items: flex-end; justify-content: center;
+}
+.modal-bg.open { display: flex; }
+.modal-box {
+  background: white; border-radius: 22px 22px 0 0;
+  padding: 24px 20px 40px; width: 100%; max-width: 560px;
+  animation: slideUp 0.3s ease; max-height: 92vh; overflow-y: auto;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 6px;
+}
+.modal-title { font-family: 'DM Serif Display', serif; font-size: 1.3rem; }
+.btn-fechar-modal { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
+.modal-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 22px; }
+
+/* ── SLIDERS ── */
+.slider-group { margin-bottom: 20px; }
+.slider-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.slider-name { font-weight: 700; font-size: 0.85rem; }
+.slider-val { font-size: 1.2rem; font-weight: 700; color: var(--accent); min-width: 28px; text-align: right; }
+.slider {
+  width: 100%; height: 36px; -webkit-appearance: none; appearance: none;
+  background: transparent; outline: none; cursor: pointer;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 10px;
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--val, 50%), var(--border) var(--val, 50%), var(--border) 100%);
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 26px; height: 26px;
+  border-radius: 50%; background: var(--accent);
+  border: 3px solid white; margin-top: -9px;
+  box-shadow: 0 2px 8px rgba(44,62,122,0.3);
+}
+.slider-hints { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+/* CHIPS */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip {
+  padding: 9px 16px; background: var(--bg); border: 2px solid var(--border);
+  border-radius: 30px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.selected { background: var(--accent); color: white; border-color: var(--accent); }
+.campo-label { font-weight: 700; font-size: 0.82rem; margin-bottom: 8px; display: block; }
+.campo-wrap { margin-bottom: 18px; }
+
+/* SONO BTNS */
+.sono-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.sono-btn {
+  padding: 9px 14px; background: var(--bg); border: 2px solid var(--border);
+  border-radius: 30px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.sono-btn:hover { border-color: var(--accent); }
+.sono-btn.selected { background: var(--accent); color: white; border-color: var(--accent); }
+
+.btn-salvar-registro {
+  width: 100%; padding: 16px; background: var(--accent); border: none;
+  border-radius: 14px; color: white; font-family: 'DM Sans', sans-serif;
+  font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 4px;
+}
+.btn-salvar-registro:hover { background: #1e2e6a; }
+
+/* ── HISTÓRICO ── */
+.historico-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.historico-item:last-child { border-bottom: none; }
+.hi-data { font-size: 0.78rem; font-weight: 600; color: var(--muted); min-width: 52px; }
+.hi-blocos { display: flex; gap: 5px; }
+.hi-dot {
+  width: 28px; height: 28px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700;
+}
+.hi-dot.feito { background: var(--safe-bg); color: var(--safe); border: 1.5px solid #a9dfbf; }
+.hi-dot.vazio { background: var(--bg); color: var(--muted); border: 1.5px solid var(--border); }
+.hi-energia { margin-left: auto; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+
+/* ── APOIO ── */
+.apoio-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 22px; text-align: center;
+  margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.apoio-card .ac-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.apoio-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; margin-bottom: 8px; }
+.apoio-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.btn-apoio {
+  width: 100%; padding: 14px; border: none; border-radius: 13px;
+  font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+}
+.btn-ad { background: var(--accent); color: white; }
+.btn-doe { background: linear-gradient(135deg,#f39c12,#e67e22); color: white; margin-top: 8px; }
+
+/* ── AD MODAL ── */
+.ad-modal {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85); z-index: 999;
+  align-items: center; justify-content: center;
+}
+.ad-modal.open { display: flex; }
+.ad-box {
+  background: white; border-radius: 20px;
+  padding: 30px 22px; max-width: 300px; width: 90%; text-align: center;
+}
+.ad-box h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 8px; }
+.ad-box p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+.ad-timer { font-size: 2.8rem; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+.btn-fechar-ad {
+  width: 100%; padding: 13px; border: none; border-radius: 11px;
+  background: var(--accent); color: white; font-family: 'DM Sans', sans-serif;
+  font-weight: 700; font-size: 0.9rem; cursor: pointer;
+}
+.btn-fechar-ad:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── AD BANNER ── */
+.ad-banner {
+  position: fixed; bottom: 56px; left: 0; right: 0;
+  background: var(--white); border-top: 1.5px solid var(--border);
+  height: 56px; display: flex; align-items: center; justify-content: center;
+  font-size: 0.68rem; color: var(--muted); letter-spacing: 1px;
+  text-transform: uppercase; z-index: 98;
+}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--white); border-top: 1px solid var(--border);
+  display: flex; z-index: 99; height: 56px;
+}
+.bnav-btn {
+  flex: 1; padding: 8px 4px 6px; background: none; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: 0.62rem; font-weight: 700;
+  color: var(--muted); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.bnav-btn .bi { font-size: 1.2rem; }
+.bnav-btn.active { color: var(--accent); }
+
+.page { display: none; }
+.page.active { display: block; }
+
+.vazio { text-align: center; padding: 28px 20px; color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+.vazio-icon { font-size: 2.2rem; margin-bottom: 8px; }
+
+.divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.pop { animation: pop 0.3s ease; }
+
+.toast {
+  position: fixed; bottom: 130px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: white; padding: 10px 22px;
+  border-radius: 30px; font-size: 0.88rem; font-weight: 700;
+  z-index: 999; box-shadow: 0 4px 20px rgba(44,62,122,0.3);
+  animation: fadeIn 0.3s ease; pointer-events: none;
+}
+
+/* ── INSIGHTS ── */
+.ib-icon { font-size: 2.8rem; margin-bottom: 10px; }
+.ib-titulo { font-family: 'DM Serif Display', serif; font-size: 1.15rem; margin-bottom: 8px; }
+.ib-texto { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+.ib-prog-bar { background: var(--bg); border-radius: 10px; height: 10px; overflow: hidden; border: 1px solid var(--border); max-width: 220px; margin: 0 auto; }
+.ib-prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 10px; transition: width 0.6s; }
+.ib-prog-label { font-size: 0.75rem; color: var(--muted); margin-top: 6px; text-align: center; }
+
+.chart-wrap { position: relative; background: var(--bg); border-radius: 10px; overflow: hidden; margin-top: 6px; }
+.chart-svg { display: block; width: 100%; height: 140px; }
+
+.insight-destaque {
+  background: linear-gradient(135deg, var(--accent-soft), #ede8ff);
+  border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 14px 16px; margin-bottom: 10px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.id-emoji { font-size: 1.8rem; flex-shrink: 0; }
+.id-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 3px; }
+.id-valor { font-size: 1rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+.id-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+.semana-barra-wrap { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+.semana-row { display: flex; align-items: center; gap: 8px; }
+.semana-dia { font-size: 0.72rem; font-weight: 700; color: var(--muted); width: 32px; flex-shrink: 0; }
+.semana-bar-bg { flex: 1; background: var(--bg); border-radius: 6px; height: 20px; overflow: hidden; border: 1px solid var(--border); }
+.semana-bar-fill { height: 100%; border-radius: 6px; transition: width 0.7s ease; }
+.semana-val { font-size: 0.72rem; font-weight: 700; color: var(--accent); width: 28px; text-align: right; flex-shrink: 0; }
+.semana-emoji { font-size: 0.85rem; flex-shrink: 0; width: 22px; text-align: center; }
+
+.chart-eixo-x { display: flex; justify-content: space-between; padding: 0 4px; margin-top: 4px; }
+.chart-eixo-x span { font-size: 0.58rem; color: var(--muted); }
+
+.legenda-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); }
+.leg-cor { width: 10px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+
+.insights-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.im-item { background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 12px; text-align: center; }
+.im-emoji { font-size: 1.3rem; }
+.im-val { font-size: 1.05rem; font-weight: 700; color: var(--accent); margin: 3px 0; line-height: 1; }
+.im-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+
+/* ── MÓDULOS / APRENDA ── */
+.modulo-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 0; margin-bottom: 12px;
+  box-shadow: var(--shadow); overflow: hidden; cursor: pointer;
+  transition: transform 0.15s;
+}
+.modulo-card:active { transform: scale(0.98); }
+.modulo-card.bloqueado { opacity: 0.6; cursor: not-allowed; }
+.modulo-topo {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+}
+.modulo-icone {
+  width: 46px; height: 46px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; flex-shrink: 0;
+}
+.modulo-info { flex: 1; min-width: 0; }
+.modulo-nome { font-weight: 700; font-size: 0.95rem; line-height: 1.2; margin-bottom: 3px; }
+.modulo-meta { font-size: 0.72rem; color: var(--muted); }
+.modulo-badge {
+  padding: 5px 11px; border-radius: 20px; font-size: 0.7rem;
+  font-weight: 700; flex-shrink: 0; white-space: nowrap;
+}
+.badge-feito   { background: var(--safe-bg);    color: var(--safe); }
+.badge-livre   { background: var(--accent-soft); color: var(--accent); }
+.badge-lock    { background: var(--bg);          color: var(--muted); border: 1.5px solid var(--border); }
+.modulo-prog-bar {
+  height: 3px; background: var(--bg);
+}
+.modulo-prog-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.4s;
+}
+
+/* ── MODAL MÓDULO (leitor) ── */
+.modal-modulo-bg {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.65); z-index: 400;
+  align-items: flex-end; justify-content: center;
+}
+.modal-modulo-bg.open { display: flex; }
+.modal-modulo-box {
+  background: white; border-radius: 22px 22px 0 0;
+  width: 100%; max-width: 560px; max-height: 88vh;
+  display: flex; flex-direction: column;
+  animation: slideUp 0.3s ease;
+}
+.mm-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.mm-icone { font-size: 1.4rem; }
+.mm-titulo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; flex: 1; line-height: 1.2; }
+.mm-fechar { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--muted); }
+.mm-prog-bar { height: 4px; background: var(--bg); flex-shrink: 0; }
+.mm-prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.35s; }
+.mm-body { flex: 1; overflow-y: auto; padding: 22px 20px 10px; }
+.mm-slide { display: none; animation: fadeIn 0.3s ease; }
+.mm-slide.active { display: block; }
+.mm-slide-num { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 10px; }
+.mm-slide-titulo { font-family: 'DM Serif Display', serif; font-size: 1.3rem; line-height: 1.3; margin-bottom: 14px; color: var(--text); }
+.mm-slide-texto { font-size: 0.9rem; line-height: 1.7; color: #3a4060; }
+.mm-slide-texto strong { color: var(--accent); }
+.mm-slide-texto ul { padding-left: 18px; margin: 8px 0; }
+.mm-slide-texto li { margin-bottom: 6px; }
+.mm-slide-destaque {
+  background: var(--accent-soft); border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0; padding: 12px 14px;
+  margin: 14px 0; font-size: 0.88rem; line-height: 1.6; color: var(--text);
+}
+.mm-slide-emoji-grande { font-size: 3rem; text-align: center; margin: 16px 0; }
+.mm-footer {
+  padding: 14px 20px 24px; display: flex; gap: 10px;
+  border-top: 1px solid var(--border); flex-shrink: 0;
+}
+.btn-mm-ant {
+  padding: 13px 18px; background: transparent; border: 1.5px solid var(--border);
+  border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  font-weight: 600; color: var(--muted); cursor: pointer;
+}
+.btn-mm-prox {
+  flex: 1; padding: 13px; background: var(--accent); border: none;
+  border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  font-weight: 700; color: white; cursor: pointer; transition: background 0.2s;
+}
+.btn-mm-prox:hover { background: #1e2e6a; }
+.btn-mm-concluir {
+  flex: 1; padding: 13px; background: var(--safe); border: none;
+  border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  font-weight: 700; color: white; cursor: pointer;
+}
+
+/* Histórico colapsável no Perfil */
+.historico-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; padding: 2px 0;
+}
+.historico-toggle .ht-arrow { transition: transform 0.3s; font-size: 0.9rem; color: var(--muted); }
+.historico-toggle.aberto .ht-arrow { transform: rotate(180deg); }
+.historico-corpo { display: none; margin-top: 12px; }
+.historico-corpo.aberto { display: block; }
+
+/* ── CONQUISTAS ── */
+.conquistas-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+}
+.conquista-item {
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 12px 8px; text-align: center;
+  transition: all 0.3s;
+}
+.conquista-item.desbloqueada {
+  background: var(--white); border-color: var(--accent);
+  box-shadow: 0 2px 12px rgba(44,62,122,0.12);
+}
+.cq-icon { font-size: 1.8rem; margin-bottom: 5px; filter: grayscale(1); opacity:0.4; transition: all 0.3s; }
+.conquista-item.desbloqueada .cq-icon { filter: none; opacity: 1; }
+.cq-nome { font-size: 0.65rem; font-weight: 700; color: var(--muted); line-height: 1.2; }
+.conquista-item.desbloqueada .cq-nome { color: var(--accent); }
+.cq-data { font-size: 0.58rem; color: var(--muted); margin-top: 2px; }
+
+/* ── MODAL REVELAÇÃO CRONÓTIPO ── */
+.modal-revelacao-bg {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.8); z-index: 600;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-revelacao-bg.open { display: flex; }
+.modal-revelacao-box {
+  background: white; border-radius: 24px;
+  padding: 32px 24px; max-width: 360px; width: 100%;
+  text-align: center; animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.rev-confete { font-size: 1.5rem; margin-bottom: 8px; letter-spacing: 4px; }
+.rev-titulo-topo { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 14px; }
+.rev-emoji { font-size: 4rem; margin-bottom: 8px; }
+.rev-nome { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--accent); margin-bottom: 4px; }
+.rev-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 18px; }
+.rev-comparacao {
+  background: var(--bg); border-radius: 12px; padding: 12px 14px;
+  font-size: 0.82rem; margin-bottom: 18px; text-align: left; line-height: 1.6;
+}
+.rev-igual { color: var(--safe); font-weight: 700; }
+.rev-diferente { color: var(--warn); font-weight: 700; }
+.btn-rev-fechar {
+  width: 100%; padding: 14px; background: var(--accent); border: none;
+  border-radius: 12px; font-family: 'DM Sans', sans-serif; font-weight: 700;
+  font-size: 0.95rem; color: white; cursor: pointer;
+}
+
+/* ── BADGE DE CRONÓTIPO CONFIRMADO ── */
+.ct-confirmado-badge {
+  background: linear-gradient(135deg,#1e8449,#27ae60);
+  color: white; font-size: 0.62rem; font-weight: 700;
+  padding: 2px 7px; border-radius: 10px; margin-left: 6px;
+  vertical-align: middle; text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* Flow nos insights */
+.flow-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.flow-row:last-child { border-bottom: none; }
+.flow-periodo { font-weight: 700; font-size: 0.88rem; flex: 1; }
+.flow-count { font-size: 0.82rem; color: var(--muted); }
+.flow-bar-bg { width: 80px; background: var(--bg); border-radius: 6px; height: 8px; border: 1px solid var(--border); }
+.flow-bar-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg,var(--accent),var(--accent2)); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     ONBOARDING
+═══════════════════════════════════════ -->
+<div id="tela-onboarding">
+  <div class="ob-slide active" id="ob-0">
+    <div class="ob-icon">🌙</div>
+    <h2 class="ob-title">Você não é<br><em>preguiçoso</em></h2>
+    <p class="ob-text">Você não tem falta de disciplina.<br>Você só está vivendo<br>no horário <strong style="color:white">errado</strong>.</p>
+    <div class="ob-dots">
+      <div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div>
+    </div>
+    <button class="btn-ob" onclick="obNext()">CONTINUAR →</button>
+  </div>
+  <div class="ob-slide" id="ob-1">
+    <div class="ob-icon">🧬</div>
+    <h2 class="ob-title">A ciência<br><em>comprova</em></h2>
+    <p class="ob-text">70% das pessoas têm um relógio interno diferente do padrão 9h–17h. Isso não é defeito. É biologia.</p>
+    <div class="ob-dots">
+      <div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div>
+    </div>
+    <button class="btn-ob" onclick="obNext()">CONTINUAR →</button>
+  </div>
+  <div class="ob-slide" id="ob-2">
+    <div class="ob-icon">📊</div>
+    <h2 class="ob-title">Em 30 dias<br><em>você vai descobrir</em></h2>
+    <p class="ob-text">✓ Seu ritmo biológico único<br>✓ Quando você funciona melhor<br>✓ Como redesenhar sua rotina</p>
+    <div class="ob-dots">
+      <div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div>
+    </div>
+    <button class="btn-ob" onclick="obNext()">CONTINUAR →</button>
+  </div>
+  <div class="ob-slide" id="ob-3">
+    <div class="ob-icon">⚡</div>
+    <h2 class="ob-title">Leva apenas<br><em>30 segundos</em></h2>
+    <p class="ob-text">3 registros por dia.<br>30 segundos cada.<br>Resultados que mudam sua vida.</p>
+    <div class="ob-dots">
+      <div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div>
+    </div>
+    <button class="btn-ob" onclick="iniciarQuiz()">QUERO DESCOBRIR →</button>
+    <button class="btn-ob-ghost" onclick="pularOnboarding()">Já tenho conta, pular</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     QUESTIONÁRIO
+═══════════════════════════════════════ -->
+<div id="tela-quiz">
+  <div class="quiz-header">
+    <h2>Descobrindo seu ritmo</h2>
+    <p>5 perguntas rápidas</p>
+    <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz-prog" style="width:20%"></div></div>
+  </div>
+  <div class="quiz-body">
+    <!-- P1 -->
+    <div class="quiz-pergunta active" id="qp-0">
+      <div class="quiz-num">Pergunta 1 de 5</div>
+      <div class="quiz-q">Quando você acorda naturalmente, sem alarme?</div>
+      <div class="quiz-opcoes">
+        <button class="quiz-op" onclick="responder(0,0,3,this)"><span class="quiz-op-icon">🌅</span> Antes das 7h</button>
+        <button class="quiz-op" onclick="responder(0,1,2,this)"><span class="quiz-op-icon">☀️</span> Entre 7h e 9h</button>
+        <button class="quiz-op" onclick="responder(0,2,1,this)"><span class="quiz-op-icon">🌤️</span> Entre 9h e 11h</button>
+        <button class="quiz-op" onclick="responder(0,3,0,this)"><span class="quiz-op-icon">🌆</span> Depois das 11h</button>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-quiz-prox" id="btn-prox-0" onclick="quizNext(0)" disabled>PRÓXIMA →</button>
+      </div>
+    </div>
+    <!-- P2 -->
+    <div class="quiz-pergunta" id="qp-1">
+      <div class="quiz-num">Pergunta 2 de 5</div>
+      <div class="quiz-q">Quando você se sente mais produtivo mentalmente?</div>
+      <div class="quiz-opcoes">
+        <button class="quiz-op" onclick="responder(1,0,3,this)"><span class="quiz-op-icon">🌅</span> De manhã</button>
+        <button class="quiz-op" onclick="responder(1,1,2,this)"><span class="quiz-op-icon">☀️</span> À tarde</button>
+        <button class="quiz-op" onclick="responder(1,2,1,this)"><span class="quiz-op-icon">🌙</span> À noite</button>
+        <button class="quiz-op" onclick="responder(1,3,0,this)"><span class="quiz-op-icon">🔀</span> Varia muito</button>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-quiz-ant" onclick="quizBack(1)">← VOLTAR</button>
+        <button class="btn-quiz-prox" id="btn-prox-1" onclick="quizNext(1)" disabled>PRÓXIMA →</button>
+      </div>
+    </div>
+    <!-- P3 -->
+    <div class="quiz-pergunta" id="qp-2">
+      <div class="quiz-num">Pergunta 3 de 5</div>
+      <div class="quiz-q">Se pudesse escolher livremente, que horas você dormiria?</div>
+      <div class="quiz-opcoes">
+        <button class="quiz-op" onclick="responder(2,0,3,this)"><span class="quiz-op-icon">🌛</span> 21h às 23h</button>
+        <button class="quiz-op" onclick="responder(2,1,2,this)"><span class="quiz-op-icon">🌙</span> 23h à 1h</button>
+        <button class="quiz-op" onclick="responder(2,2,1,this)"><span class="quiz-op-icon">🌃</span> 1h às 3h</button>
+        <button class="quiz-op" onclick="responder(2,3,0,this)"><span class="quiz-op-icon">🌌</span> Depois das 3h</button>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-quiz-ant" onclick="quizBack(2)">← VOLTAR</button>
+        <button class="btn-quiz-prox" id="btn-prox-2" onclick="quizNext(2)" disabled>PRÓXIMA →</button>
+      </div>
+    </div>
+    <!-- P4 -->
+    <div class="quiz-pergunta" id="qp-3">
+      <div class="quiz-num">Pergunta 4 de 5</div>
+      <div class="quiz-q">Você sente uma queda forte de energia depois do almoço?</div>
+      <div class="quiz-opcoes">
+        <button class="quiz-op" onclick="responder(3,0,2,this)"><span class="quiz-op-icon">😴</span> Sim, sempre — preciso descansar</button>
+        <button class="quiz-op" onclick="responder(3,1,1,this)"><span class="quiz-op-icon">😐</span> Às vezes</button>
+        <button class="quiz-op" onclick="responder(3,2,0,this)"><span class="quiz-op-icon">💪</span> Raramente</button>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-quiz-ant" onclick="quizBack(3)">← VOLTAR</button>
+        <button class="btn-quiz-prox" id="btn-prox-3" onclick="quizNext(3)" disabled>PRÓXIMA →</button>
+      </div>
+    </div>
+    <!-- P5 -->
+    <div class="quiz-pergunta" id="qp-4">
+      <div class="quiz-num">Pergunta 5 de 5</div>
+      <div class="quiz-q">Nos finais de semana, você:</div>
+      <div class="quiz-opcoes">
+        <button class="quiz-op" onclick="responder(4,0,3,this)"><span class="quiz-op-icon">🌅</span> Acordo no mesmo horário ou mais cedo</button>
+        <button class="quiz-op" onclick="responder(4,1,1,this)"><span class="quiz-op-icon">😴</span> Durmo pelo menos 2h a mais</button>
+        <button class="quiz-op" onclick="responder(4,2,0,this)"><span class="quiz-op-icon">🌙</span> Durmo muito mais tarde e acordo tarde</button>
+        <button class="quiz-op" onclick="responder(4,3,0,this)"><span class="quiz-op-icon">🔀</span> Totalmente irregular</button>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-quiz-ant" onclick="quizBack(4)">← VOLTAR</button>
+        <button class="btn-quiz-prox" id="btn-prox-4" onclick="calcularCronotipo()" disabled>VER RESULTADO →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     RESULTADO QUIZ
+═══════════════════════════════════════ -->
+<div id="tela-resultado">
+  <div class="resultado-hero">
+    <div class="resultado-emoji" id="res-emoji">🌤️</div>
+    <div class="resultado-tipo" id="res-nome">VESPERTINO</div>
+    <div class="resultado-subtipo" id="res-sub">Tipo Beta · 35% da população</div>
+  </div>
+  <div class="resultado-body">
+    <div class="resultado-card" id="res-card">
+      <h3 id="res-titulo">O que isso significa?</h3>
+      <div id="res-itens"></div>
+    </div>
+    <div class="resultado-aviso">
+      ⚠️ Esta é uma <strong>estimativa inicial</strong> baseada em 5 perguntas.<br>
+      Nos próximos 30 dias de registros, seu cronótipo será confirmado com precisão.
+    </div>
+    <button class="btn-comecar" onclick="comecarMapeamento()">🚀 COMEÇAR O MAPEAMENTO DE 30 DIAS</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HEADER + PÁGINAS
+═══════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo-mark">⚡</div>
+    <div class="logo-text">
+      <h1>Ritmo</h1>
+      <p>Cronobiologia Pessoal</p>
+    </div>
+    <div class="header-dia" id="header-dia">
+      Dia 1/30<br><span id="header-streak" style="font-size:0.65rem">🔥 0 dias</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- PÁGINA: INÍCIO -->
+  <div id="page-inicio" class="page active">
+    <div style="height:6px"></div>
+
+    <!-- Status dos registros de hoje -->
+    <div class="card">
+      <div class="card-title">📅 Registros de hoje</div>
+      <div class="dia-status" id="dia-status"></div>
+      <button class="btn-registrar" id="btn-registrar-main" onclick="abrirRegistro()">
+        <span id="btn-reg-icon">📝</span>
+        <span id="btn-reg-texto">Fazer registro agora</span>
+      </button>
+    </div>
+
+    <!-- Progresso -->
+    <div class="card">
+      <div class="card-title">📊 Progresso do mapeamento</div>
+      <div class="prog-wrap">
+        <div class="prog-topo">
+          <span class="prog-label">Dias registrados</span>
+          <span class="prog-num" id="prog-num">0 / 30</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="streak-wrap">
+        <div class="streak-fire">🔥</div>
+        <div>
+          <div class="streak-num" id="streak-num">0</div>
+          <div class="streak-label">dias consecutivos</div>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+          <div style="font-weight:700;font-size:0.9rem" id="dias-total-num">0</div>
+          <div style="font-size:0.72rem;color:var(--muted)">total de dias</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cronótipo -->
+    <div class="card">
+      <div class="card-title">🧬 Seu cronótipo</div>
+      <div class="cronotipo-badge" id="ct-badge">
+        <div class="ct-emoji" id="ct-emoji">⏳</div>
+        <div>
+          <div class="ct-nome" id="ct-nome">Mapeando...</div>
+          <div class="ct-sub" id="ct-sub">Continue registrando para descobrir</div>
+        </div>
+        <div class="ct-link" onclick="setPage('perfil',document.getElementById('bnav-perfil'))">Ver →</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PÁGINA: INSIGHTS -->
+  <div id="page-insights" class="page">
+    <div style="height:6px"></div>
+    <div id="insights-conteudo"></div>
+  </div>
+
+
+  <!-- PÁGINA: APRENDA -->
+  <div id="page-aprenda" class="page">
+    <div style="height:6px"></div>
+    <div id="aprenda-conteudo"></div>
+  </div>
+
+  <!-- PÁGINA: HISTÓRICO (mantida para compatibilidade) -->
+  <div id="page-historico" class="page" style="display:none"></div>
+
+  <!-- PÁGINA: PERFIL -->
+  <div id="page-perfil" class="page">
+    <div style="height:6px"></div>
+    <div class="card">
+      <div class="card-title">🧬 Cronótipo</div>
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-size:3.5rem;margin-bottom:8px" id="perfil-emoji">⏳</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:4px" id="perfil-nome">Mapeando...</div>
+        <div style="font-size:0.82rem;color:var(--muted)" id="perfil-sub">Continue registrando para confirmar</div>
+      </div>
+      <div class="divider"></div>
+      <div id="perfil-descricao" style="font-size:0.88rem;line-height:1.7;color:#444"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Suas estatísticas</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px;text-align:center">
+          <div style="font-size:1.5rem;font-weight:700;color:var(--accent)" id="stat-dias">0</div>
+          <div style="font-size:0.65rem;color:var(--muted);font-weight:700;text-transform:uppercase">Dias</div>
+        </div>
+        <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px;text-align:center">
+          <div style="font-size:1.5rem;font-weight:700;color:var(--accent)" id="stat-streak">0🔥</div>
+          <div style="font-size:0.65rem;color:var(--muted);font-weight:700;text-transform:uppercase">Sequência</div>
+        </div>
+        <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px;text-align:center">
+          <div style="font-size:1.5rem;font-weight:700;color:var(--accent)" id="stat-registros">0</div>
+          <div style="font-size:0.65rem;color:var(--muted);font-weight:700;text-transform:uppercase">Registros</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-conquistas">
+      <div class="card-title">🏆 Conquistas</div>
+      <div class="conquistas-grid" id="conquistas-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="historico-toggle" id="hist-toggle" onclick="toggleHistorico()">
+          <span>📅 Histórico de registros</span>
+          <span class="ht-arrow">▼</span>
+        </div>
+      </div>
+      <div class="historico-corpo" id="hist-corpo">
+        <div id="historico-lista"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PÁGINA: APOIO -->
+  <div id="page-apoio" class="page">
+    <div style="height:6px"></div>
+    <div class="apoio-card">
+      <div class="ac-icon">📺</div>
+      <h3>Assista um anúncio</h3>
+      <p>Gratuito para você e nos ajuda a manter o app funcionando e a criar novos apps igualmente gratuitos.</p>
+      <button class="btn-apoio btn-ad" onclick="abrirAd()">▶ ASSISTIR UM ANÚNCIO</button>
+    </div>
+    <div class="apoio-card">
+      <div class="ac-icon">☕</div>
+      <h3>Contribuição voluntária</h3>
+      <p>O Ritmo é e sempre será gratuito. Não há versão paga, não há bloqueio de funcionalidades. Se o app está te ajudando, uma contribuição voluntária apoia o desenvolvimento e a criação de outros apps gratuitos como este.</p>
+      <button class="btn-apoio btn-doe" onclick="abrirDoacao()">💛 QUERO CONTRIBUIR</button>
+    </div>
+    <div class="apoio-card" style="text-align:left">
+      <p style="font-size:0.78rem;color:var(--muted)">
+        ⚡ Ritmo v1.0 &nbsp;|&nbsp; 🇧🇷 Feito no Brasil<br>
+        Funciona 100% offline. Dados salvos no aparelho.<br>
+        Baseado em cronobiologia — ciência real, não autoajuda.
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL REGISTRO -->
+<div class="modal-bg" id="modal-registro">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-reg-titulo">Registro da Manhã 🌅</div>
+      <button class="btn-fechar-modal" onclick="fecharModal('modal-registro')">✕</button>
+    </div>
+    <div class="modal-sub" id="modal-reg-sub">Como você está agora? (30 segundos)</div>
+
+    <!-- Sliders -->
+    <div class="slider-group">
+      <div class="slider-label">
+        <span class="slider-name">⚡ Energia física</span>
+        <span class="slider-val" id="val-energia">5</span>
+      </div>
+      <input type="range" class="slider" id="sl-energia" min="0" max="10" value="5"
+        oninput="atualizarSlider('energia',this.value)">
+      <div class="slider-hints"><span>Sem energia</span><span>Explosivo</span></div>
+    </div>
+    <div class="slider-group">
+      <div class="slider-label">
+        <span class="slider-name">🧠 Clareza mental</span>
+        <span class="slider-val" id="val-clareza">5</span>
+      </div>
+      <input type="range" class="slider" id="sl-clareza" min="0" max="10" value="5"
+        oninput="atualizarSlider('clareza',this.value)">
+      <div class="slider-hints"><span>Névoa total</span><span>Cristalino</span></div>
+    </div>
+    <div class="slider-group">
+      <div class="slider-label">
+        <span class="slider-name">👥 Vontade de socializar</span>
+        <span class="slider-val" id="val-social">5</span>
+      </div>
+      <input type="range" class="slider" id="sl-social" min="0" max="10" value="5"
+        oninput="atualizarSlider('social',this.value)">
+      <div class="slider-hints"><span>Quero sumir</span><span>Quero todo mundo</span></div>
+    </div>
+
+    <!-- Humor -->
+    <div class="campo-wrap">
+      <span class="campo-label">😊 Como você se sente?</span>
+      <div class="chips" id="chips-humor">
+        <button class="chip" onclick="selecionarChip('humor','😴 Cansado',this)">😴 Cansado</button>
+        <button class="chip" onclick="selecionarChip('humor','😐 Neutro',this)">😐 Neutro</button>
+        <button class="chip" onclick="selecionarChip('humor','😊 Bem',this)">😊 Bem</button>
+        <button class="chip" onclick="selecionarChip('humor','🔥 Energizado',this)">🔥 Energizado</button>
+      </div>
+    </div>
+
+    <!-- Sono (só manhã) -->
+    <div class="campo-wrap" id="campo-sono">
+      <span class="campo-label">💤 Quantas horas dormiu?</span>
+      <div class="sono-grid">
+        <button class="sono-btn" onclick="selecionarSono('4h ou menos',this)">≤4h</button>
+        <button class="sono-btn" onclick="selecionarSono('5h',this)">5h</button>
+        <button class="sono-btn" onclick="selecionarSono('6h',this)">6h</button>
+        <button class="sono-btn" onclick="selecionarSono('7h',this)">7h</button>
+        <button class="sono-btn" onclick="selecionarSono('8h',this)">8h</button>
+        <button class="sono-btn" onclick="selecionarSono('9h ou mais',this)">9h+</button>
+      </div>
+    </div>
+
+    <!-- Flow (tarde/noite) -->
+    <div class="campo-wrap" id="campo-flow" style="display:none">
+      <span class="campo-label">⚡ Entrou em "flow" hoje? (perdeu a noção do tempo)</span>
+      <div class="chips" id="chips-flow">
+        <button class="chip" onclick="selecionarChip('flow','Não',this)">❌ Não</button>
+        <button class="chip" onclick="selecionarChip('flow','Sim — manhã',this)">✅ Sim — manhã</button>
+        <button class="chip" onclick="selecionarChip('flow','Sim — tarde',this)">✅ Sim — tarde</button>
+        <button class="chip" onclick="selecionarChip('flow','Sim — noite',this)">✅ Sim — noite</button>
+      </div>
+    </div>
+
+    <!-- Qualidade do dia (noite) -->
+    <div class="campo-wrap" id="campo-qualidade" style="display:none">
+      <span class="campo-label">🌙 O dia de hoje foi:</span>
+      <div class="chips" id="chips-qualidade">
+        <button class="chip" onclick="selecionarChip('qualidade','😫 Forçado',this)">😫 Forçado</button>
+        <button class="chip" onclick="selecionarChip('qualidade','😐 Normal',this)">😐 Normal</button>
+        <button class="chip" onclick="selecionarChip('qualidade','✨ Fluiu bem',this)">✨ Fluiu bem</button>
+      </div>
+    </div>
+
+    <button class="btn-salvar-registro" onclick="salvarRegistro()">✅ SALVAR REGISTRO</button>
+  </div>
+</div>
+
+
+
+<!-- MODAL REVELAÇÃO DE CRONÓTIPO -->
+<div class="modal-revelacao-bg" id="modal-revelacao">
+  <div class="modal-revelacao-box">
+    <div class="rev-confete">🎉✨🎊</div>
+    <div class="rev-titulo-topo">Seu cronótipo foi confirmado!</div>
+    <div class="rev-emoji" id="rev-emoji">🌤️</div>
+    <div class="rev-nome" id="rev-nome">VESPERTINO</div>
+    <div class="rev-sub" id="rev-sub">Tipo Beta · 35% da população</div>
+    <div class="rev-comparacao" id="rev-comparacao"></div>
+    <button class="btn-rev-fechar" onclick="fecharRevelacao()">VER MEU PERFIL →</button>
+  </div>
+</div>
+
+<!-- MODAL LEITOR DE MÓDULO -->
+<div class="modal-modulo-bg" id="modal-modulo">
+  <div class="modal-modulo-box">
+    <div class="mm-header">
+      <span class="mm-icone" id="mm-icone">📖</span>
+      <span class="mm-titulo" id="mm-titulo">Módulo</span>
+      <button class="mm-fechar" onclick="fecharModulo()">✕</button>
+    </div>
+    <div class="mm-prog-bar"><div class="mm-prog-fill" id="mm-prog" style="width:0%"></div></div>
+    <div class="mm-body" id="mm-body"></div>
+    <div class="mm-footer" id="mm-footer"></div>
+  </div>
+</div>
+
+<!-- AD MODAL -->
+<div class="ad-modal" id="ad-modal">
+  <div class="ad-box">
+    <div style="font-size:2rem;margin-bottom:6px">📺</div>
+    <h3>Anúncio</h3>
+    <p>[ Aqui será exibido o anúncio recompensado do AdMob ]<br><br>Obrigado por apoiar o Ritmo! ❤️</p>
+    <div class="ad-timer" id="ad-timer">5</div>
+    <button class="btn-fechar-ad" id="btn-fechar-ad" onclick="fecharAd()" disabled>AGUARDE...</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bnav-btn active" id="bnav-inicio" onclick="setPage('inicio',this)">
+    <span class="bi">🏠</span>Início
+  </button>
+  <button class="bnav-btn" id="bnav-insights" onclick="setPage('insights',this);renderInsights()">
+    <span class="bi">📈</span>Insights
+  </button>
+  <button class="bnav-btn" id="bnav-aprenda" onclick="setPage('aprenda',this);renderAprenda()">
+    <span class="bi">📚</span>Aprenda
+  </button>
+  <button class="bnav-btn" id="bnav-perfil" onclick="setPage('perfil',this);renderPerfil()">
+    <span class="bi">🧬</span>Perfil
+  </button>
+  <button class="bnav-btn" id="bnav-apoio" onclick="setPage('apoio',this)">
+    <span class="bi">❤️</span>Apoio
+  </button>
+</div>
+
+<div class="ad-banner">[ espaço reservado para anúncio AdMob ]</div>
+
+<script>
+// ═══════════════════════════════════════
+// DADOS DOS CRONÓTIPOS
+// ═══════════════════════════════════════
+const CRONOTIPOS = {
+  alfa: {
+    emoji: '🌅', nome: 'Matutino Clássico', subtipo: 'Tipo Alfa · 15% da população',
+    pico: '6h–11h', sono: '22h–6h',
+    desc: 'Você funciona melhor de manhã cedo. Seu cortisol sobe rapidamente ao acordar, seu metabolismo acelera pela manhã e sua criatividade e concentração são máximas nas primeiras horas do dia.',
+    itens: ['🔥 Pico de performance: 6h–11h','😴 Janela ideal de sono: 22h–6h','💡 Trabalho criativo: manhã','⚠️ Evite compromissos noturnos importantes']
+  },
+  beta: {
+    emoji: '🌤️', nome: 'Vespertino Padrão', subtipo: 'Tipo Beta · 35% da população',
+    pico: '10h–15h e 17h–20h', sono: '23h30–7h30',
+    desc: 'Você tem o ritmo mais próximo do padrão social, mas seu pico real é um pouco mais tarde que os matutinos. Tem dois momentos de alta performance: manhã avançada e começo de noite.',
+    itens: ['🔥 Picos de performance: 10h–15h e 17h–20h','😴 Janela ideal de sono: 23h30–7h30','💡 Trabalho criativo: fim da manhã ou início da tarde','⚠️ Evite trabalho intenso logo ao acordar']
+  },
+  gamma: {
+    emoji: '🌆', nome: 'Noturno Moderado', subtipo: 'Tipo Gamma · 25% da população',
+    pico: '14h–19h e 21h–1h', sono: '1h–9h',
+    desc: 'Sua biologia funciona no turno vespertino/noturno. Manhãs são difíceis não por preguiça, mas porque seu cortisol e temperatura corporal sobem mais tarde. Você é mais criativo, concentrado e produtivo à tarde e início da noite.',
+    itens: ['🔥 Picos de performance: 14h–19h e 21h–1h','😴 Janela ideal de sono: 1h–9h','💡 Trabalho criativo: tarde ou noite','⚠️ Manhãs antes das 10h são biologicamente difíceis para você']
+  },
+  delta: {
+    emoji: '🌙', nome: 'Noturno Extremo', subtipo: 'Tipo Delta · 8% da população',
+    pico: '20h–4h', sono: '3h–11h',
+    desc: 'Você tem um dos cronótipos mais raros. Seu relógio biológico está fortemente deslocado para a noite. Isso não é um transtorno — é uma variação genética legítima. Você funciona melhor quando a maioria já está dormindo.',
+    itens: ['🔥 Pico de performance: 20h–4h','😴 Janela ideal de sono: 3h–11h','💡 Trabalho criativo: madrugada/noite','⚠️ Forçar horários matinais tem custo cognitivo real']
+  },
+  epsilon: {
+    emoji: '☀️🌙', nome: 'Bifásico', subtipo: 'Tipo Epsilon · 12% da população',
+    pico: '7h–10h e 17h–21h', sono: '7h noturno + sesta',
+    desc: 'Você tem dois picos naturais de energia com uma queda obrigatória no meio da tarde. Seu corpo pede uma pausa de 13h–16h (siesta biológica). Não é preguiça — é como seu ritmo funciona.',
+    itens: ['🔥 Picos de performance: 7h–10h e 17h–21h','😴 Sono: 7h noturnos + 1h de sesta','💡 Trabalho criativo: manhã OU início da noite','⚠️ Forçar trabalho 13h–16h drena sua energia']
+  },
+  zeta: {
+    emoji: '⚡', nome: 'Ultradiano', subtipo: 'Tipo Zeta · 5% da população',
+    pico: 'Ciclos de 90–120min ao longo do dia', sono: 'Polifásico natural',
+    desc: 'Seu ritmo não segue o padrão de 24h de forma dominante. Em vez disso, você tem múltiplos ciclos de alta e baixa energia ao longo do dia, cada um com 90–120 minutos. Você funciona em surtos de atividade intensa seguidos de recuperação.',
+    itens: ['🔥 Picos: múltiplos ciclos de 90–120min','😴 Sono: flexível ou polifásico','💡 Trabalho: blocos intensos com pausas reais','⚠️ Ignorar os vales causa burnout acumulativo']
+  }
+};
+
+// ═══════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════
+function salvar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+function carregar(k, def) { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : def; } catch(e) { return def; } }
+
+// ═══════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════
+let quiz_respostas = [null, null, null, null, null]; // pontos por pergunta
+let reg_humor = null, reg_sono = null, reg_flow = null, reg_qualidade = null;
+let reg_periodo = 'manha'; // manha, tarde, noite
+
+// ═══════════════════════════════════════
+// ONBOARDING
+// ═══════════════════════════════════════
+let obSlide = 0;
+function obNext() {
+  document.getElementById('ob-' + obSlide).classList.remove('active');
+  obSlide++;
+  if (obSlide < 4) document.getElementById('ob-' + obSlide).classList.add('active');
+}
+function iniciarQuiz() {
+  document.getElementById('tela-onboarding').style.display = 'none';
+  document.getElementById('tela-quiz').style.display = 'block';
+}
+function pularOnboarding() {
+  document.getElementById('tela-onboarding').style.display = 'none';
+}
+
+// ═══════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════
+function responder(pergunta, opcao, pontos, btn) {
+  document.querySelectorAll(`#qp-${pergunta} .quiz-op`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  quiz_respostas[pergunta] = pontos;
+  document.getElementById('btn-prox-' + pergunta).disabled = false;
+  const pct = ((pergunta + 1) / 5 * 100);
+  document.getElementById('quiz-prog').style.width = pct + '%';
+}
+function quizNext(atual) {
+  document.getElementById('qp-' + atual).classList.remove('active');
+  document.getElementById('qp-' + (atual + 1)).classList.add('active');
+  const pct = ((atual + 2) / 5 * 100);
+  document.getElementById('quiz-prog').style.width = pct + '%';
+}
+function quizBack(atual) {
+  document.getElementById('qp-' + atual).classList.remove('active');
+  document.getElementById('qp-' + (atual - 1)).classList.add('active');
+}
+
+function calcularCronotipo() {
+  const soma = quiz_respostas.reduce((a, b) => a + (b || 0), 0);
+  let tipo;
+  // Pergunta 4 (queda pós-almoço): 2 pontos = bifásico forte
+  const p4 = quiz_respostas[3];
+  if (p4 === 2 && soma >= 6) tipo = 'epsilon';
+  else if (soma >= 11) tipo = 'alfa';
+  else if (soma >= 7) tipo = 'beta';
+  else if (soma >= 4) tipo = 'gamma';
+  else tipo = 'delta';
+
+  // Salva
+  salvar('ritmo_cronotipo_inicial', tipo);
+  salvar('ritmo_onboarding_feito', true);
+
+  // Mostra resultado
+  const ct = CRONOTIPOS[tipo];
+  document.getElementById('res-emoji').textContent = ct.emoji;
+  document.getElementById('res-nome').textContent = ct.nome.toUpperCase();
+  document.getElementById('res-sub').textContent = ct.subtipo;
+  document.getElementById('res-titulo').textContent = `Você é ${ct.nome}`;
+  document.getElementById('res-itens').innerHTML = ct.itens.map(i =>
+    `<div class="resultado-item"><span class="ri-icon">${i.split(' ')[0]}</span><span>${i.substring(i.indexOf(' ')+1)}</span></div>`
+  ).join('');
+
+  document.getElementById('tela-quiz').style.display = 'none';
+  document.getElementById('tela-resultado').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function comecarMapeamento() {
+  document.getElementById('tela-resultado').style.display = 'none';
+  if (!carregar('ritmo_inicio', null)) {
+    salvar('ritmo_inicio', new Date().toISOString().split('T')[0]);
+  }
+  atualizarUI();
+}
+
+// ═══════════════════════════════════════
+// REGISTRO
+// ═══════════════════════════════════════
+function periodoAtual() {
+  const h = new Date().getHours();
+  if (h < 12) return 'manha';
+  if (h < 18) return 'tarde';
+  return 'noite';
+}
+
+function registrosHoje() {
+  const hoje = hoje_str();
+  const todos = carregar('ritmo_registros', {});
+  return todos[hoje] || {};
+}
+
+function hoje_str() { return new Date().toISOString().split('T')[0]; }
+
+function abrirRegistro() {
+  const feitos = registrosHoje();
+  // Determina próximo período a registrar
+  const ordem = ['manha','tarde','noite'];
+  let prox = periodoAtual();
+  // Se já fez o do período atual, sugere próximo disponível
+  if (feitos[prox]) {
+    prox = ordem.find(p => !feitos[p]) || null;
+  }
+  if (!prox) { mostrarToast('✅ Todos os registros do dia feitos!'); return; }
+  reg_periodo = prox;
+  const titulos = { manha:'Registro da Manhã 🌅', tarde:'Registro da Tarde 🌤️', noite:'Registro da Noite 🌙' };
+  const subs = { manha:'Logo após acordar', tarde:'Meio do dia — 30 segundos', noite:'Encerrando o dia' };
+  document.getElementById('modal-reg-titulo').textContent = titulos[prox];
+  document.getElementById('modal-reg-sub').textContent = subs[prox];
+  // Campos condicionais
+  document.getElementById('campo-sono').style.display = prox === 'manha' ? 'block' : 'none';
+  document.getElementById('campo-flow').style.display = prox !== 'manha' ? 'block' : 'none';
+  document.getElementById('campo-qualidade').style.display = prox === 'noite' ? 'block' : 'none';
+  // Reset
+  ['sl-energia','sl-clareza','sl-social'].forEach(id => {
+    document.getElementById(id).value = 5;
+    atualizarSlider(id.replace('sl-',''), 5);
+  });
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.sono-btn').forEach(b => b.classList.remove('selected'));
+  reg_humor = null; reg_sono = null; reg_flow = null; reg_qualidade = null;
+  document.getElementById('modal-registro').classList.add('open');
+}
+
+function atualizarSlider(nome, val) {
+  document.getElementById('val-' + nome).textContent = val;
+  const sl = document.getElementById('sl-' + nome);
+  sl.style.setProperty('--val', (val / 10 * 100) + '%');
+}
+
+function selecionarChip(grupo, val, btn) {
+  document.querySelectorAll(`#chips-${grupo} .chip`).forEach(c => c.classList.remove('selected'));
+  btn.classList.add('selected');
+  if (grupo === 'humor') reg_humor = val;
+  if (grupo === 'flow') reg_flow = val;
+  if (grupo === 'qualidade') reg_qualidade = val;
+}
+
+function selecionarSono(val, btn) {
+  document.querySelectorAll('.sono-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  reg_sono = val;
+}
+
+function salvarRegistro() {
+  const energia = parseInt(document.getElementById('sl-energia').value);
+  const clareza = parseInt(document.getElementById('sl-clareza').value);
+  const social  = parseInt(document.getElementById('sl-social').value);
+  const hoje = hoje_str();
+  const todos = carregar('ritmo_registros', {});
+  if (!todos[hoje]) todos[hoje] = {};
+  todos[hoje][reg_periodo] = {
+    energia, clareza, social,
+    humor: reg_humor,
+    sono: reg_periodo === 'manha' ? reg_sono : undefined,
+    flow: reg_periodo !== 'manha' ? reg_flow : undefined,
+    qualidade: reg_periodo === 'noite' ? reg_qualidade : undefined,
+    hora: new Date().getHours()
+  };
+  salvar('ritmo_registros', todos);
+  fecharModal('modal-registro');
+  verificarConquistas();
+  verificarEAtualizarCronotipoConfirmado();
+  atualizarUI();
+  const msgs = { manha:'🌅 Manhã registrada!', tarde:'🌤️ Tarde registrada!', noite:'🌙 Noite registrada!' };
+  mostrarToast(msgs[reg_periodo]);
+  // Tenta notificação agendada se app aberto
+  if (carregar('ritmo_notif_ativas', false)) agendarNotificacoes();
+}
+
+// ═══════════════════════════════════════
+// UI
+// ═══════════════════════════════════════
+function calcularStreak() {
+  const todos = carregar('ritmo_registros', {});
+  const datas = Object.keys(todos).sort().reverse();
+  if (!datas.length) return 0;
+  let streak = 0;
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  for (let i = 0; i < datas.length; i++) {
+    const d = new Date(datas[i] + 'T00:00:00');
+    const diff = Math.round((hoje - d) / 86400000);
+    if (diff === i || (i === 0 && diff <= 1)) { streak++; }
+    else break;
+  }
+  return streak;
+}
+
+function diasComRegistro() {
+  return Object.keys(carregar('ritmo_registros', {})).length;
+}
+
+function totalRegistros() {
+  const todos = carregar('ritmo_registros', {});
+  let total = 0;
+  Object.values(todos).forEach(dia => { total += Object.keys(dia).length; });
+  return total;
+}
+
+function atualizarUI() {
+  const feitos = registrosHoje();
+  const periodos = ['manha','tarde','noite'];
+  const icones = { manha:'🌅', tarde:'🌤️', noite:'🌙' };
+  const labels = { manha:'Manhã', tarde:'Tarde', noite:'Noite' };
+
+  // Status do dia
+  document.getElementById('dia-status').innerHTML = periodos.map(p =>
+    `<div class="dia-bloco ${feitos[p] ? 'feito' : 'pendente'}" onclick="reg_periodo='${p}';abrirRegistroForce('${p}')">
+      <div class="db-icon">${feitos[p] ? '✅' : icones[p]}</div>
+      <div class="db-label">${feitos[p] ? 'Feito' : labels[p]}</div>
+    </div>`
+  ).join('');
+
+  // Btn registrar
+  const proximo = periodos.find(p => !feitos[p]);
+  const titulos = { manha:'Registrar manhã', tarde:'Registrar tarde', noite:'Registrar noite' };
+  if (proximo) {
+    document.getElementById('btn-reg-icon').textContent = icones[proximo];
+    document.getElementById('btn-reg-texto').textContent = titulos[proximo];
+  } else {
+    document.getElementById('btn-reg-icon').textContent = '✅';
+    document.getElementById('btn-reg-texto').textContent = 'Todos os registros feitos!';
+  }
+
+  // Progresso
+  const dias = diasComRegistro();
+  const pct = Math.min(dias / 30 * 100, 100);
+  document.getElementById('prog-num').textContent = `${dias} / 30`;
+  document.getElementById('prog-fill').style.width = pct + '%';
+
+  // Streak
+  const streak = calcularStreak();
+  document.getElementById('streak-num').textContent = streak;
+  document.getElementById('dias-total-num').textContent = dias;
+  document.getElementById('header-dia').innerHTML = `Dia ${dias}/30<br><span style="font-size:0.65rem">🔥 ${streak} dias</span>`;
+  document.getElementById('header-streak').textContent = `🔥 ${streak} dias`;
+
+  // Cronótipo — usa confirmado se disponível
+  verificarEAtualizarCronotipoConfirmado();
+  verificarConquistas();
+  const ctKey = cronotipoAtivo();
+  const confirmado = carregar('ritmo_cronotipo_confirmado', null);
+  if (ctKey && CRONOTIPOS[ctKey]) {
+    const ct = CRONOTIPOS[ctKey];
+    document.getElementById('ct-emoji').textContent = ct.emoji;
+    document.getElementById('ct-nome').textContent = ct.nome + (confirmado ? ' <span class="ct-confirmado-badge">confirmado</span>' : '');
+    document.getElementById('ct-sub').textContent = confirmado
+      ? ct.subtipo
+      : (dias < 7 ? `Estimativa inicial · ${ct.subtipo}` : ct.subtipo);
+  }
+}
+
+function abrirRegistroForce(p) {
+  const feitos = registrosHoje();
+  if (feitos[p]) { mostrarToast('Já registrado!'); return; }
+  reg_periodo = p;
+  abrirRegistro();
+}
+
+function renderHistorico() {
+  const todos = carregar('ritmo_registros', {});
+  const datas = Object.keys(todos).sort().reverse();
+  const el = document.getElementById('historico-lista');
+  if (!datas.length) {
+    el.innerHTML = `<div class="vazio"><div class="vazio-icon">📅</div>Nenhum registro ainda.<br>Faça seu primeiro registro na tela Início.</div>`;
+    return;
+  }
+  const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  el.innerHTML = datas.map(d => {
+    const dia = todos[d];
+    const [y,m,dd] = d.split('-');
+    const dataFmt = `${dd} ${meses[parseInt(m)-1]}`;
+    const energiaMedia = ['manha','tarde','noite']
+      .filter(p => dia[p])
+      .map(p => dia[p].energia)
+      .reduce((a,b,_,arr) => a + b/arr.length, 0);
+
+    return `<div class="historico-item">
+      <div class="hi-data">${dataFmt}</div>
+      <div class="hi-blocos">
+        <div class="hi-dot ${dia.manha?'feito':'vazio'}">M</div>
+        <div class="hi-dot ${dia.tarde?'feito':'vazio'}">T</div>
+        <div class="hi-dot ${dia.noite?'feito':'vazio'}">N</div>
+      </div>
+      ${energiaMedia ? `<div class="hi-energia">⚡ ${energiaMedia.toFixed(1)}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function renderPerfil() {
+  const ctKey = cronotipoAtivo();
+  const confirmado = carregar('ritmo_cronotipo_confirmado', null);
+  const dataConf = carregar('ritmo_data_confirmacao', null);
+  const dias = diasComRegistro();
+  const streak = calcularStreak();
+  const regs = totalRegistros();
+
+  document.getElementById('stat-dias').textContent = dias;
+  document.getElementById('stat-streak').textContent = streak + '🔥';
+  document.getElementById('stat-registros').textContent = regs;
+
+  if (ctKey && CRONOTIPOS[ctKey]) {
+    const ct = CRONOTIPOS[ctKey];
+    document.getElementById('perfil-emoji').textContent = ct.emoji;
+    document.getElementById('perfil-nome').innerHTML = ct.nome +
+      (confirmado ? ' <span class="ct-confirmado-badge">confirmado</span>' : '');
+    document.getElementById('perfil-sub').textContent = ct.subtipo;
+
+    const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    let dataConfStr = '';
+    if (dataConf) {
+      const [y,m,d] = dataConf.split('-');
+      dataConfStr = `<p style="font-size:0.75rem;color:var(--safe);margin-top:6px">✓ Confirmado em ${d} ${meses[parseInt(m)-1]} com ${dias} dias de dados</p>`;
+    }
+
+    document.getElementById('perfil-descricao').innerHTML = `
+      <p style="margin-bottom:10px">${ct.desc}</p>
+      <p><strong>Pico de energia:</strong> ${ct.pico}</p>
+      <p><strong>Sono ideal:</strong> ${ct.sono}</p>
+      ${dataConfStr}
+      ${!confirmado ? '<p style="margin-top:10px;padding:10px;background:var(--warn-bg);border-radius:10px;font-size:0.8rem;color:var(--warn)">⚠️ Estimativa inicial (questionário). Continue registrando — seu cronótipo será confirmado pelos dados após 7 dias.</p>' : ''}
+    `;
+  } else {
+    document.getElementById('perfil-emoji').textContent = '⏳';
+    document.getElementById('perfil-nome').textContent = 'Não descoberto';
+    document.getElementById('perfil-descricao').textContent = 'Complete o questionário inicial para descobrir seu cronótipo provisório.';
+  }
+
+  renderConquistas();
+
+  // Botão de notificações
+  const notifEl = document.getElementById('perfil-notif');
+  if (notifEl) {
+    const ativas = 'Notification' in window && Notification.permission === 'granted';
+    notifEl.textContent = ativas ? '🔔 Notificações ativas' : '🔔 Ativar notificações';
+    notifEl.onclick = solicitarNotificacoes;
+  }
+}
+
+
+// ═══════════════════════════════════════
+// INSIGHTS — FASE 2
+// ═══════════════════════════════════════
+function calcularMediaPorPeriodo() {
+  // Mapeia cada registro ao bloco horário e calcula médias
+  // Manhã → 7h, Tarde → 14h, Noite → 21h
+  const todos = carregar('ritmo_registros', {});
+  const blocos = { 7:[], 14:[], 21:[] };
+  Object.values(todos).forEach(dia => {
+    if (dia.manha)  { blocos[7].push({e:dia.manha.energia,  c:dia.manha.clareza});  }
+    if (dia.tarde)  { blocos[14].push({e:dia.tarde.energia,  c:dia.tarde.clareza}); }
+    if (dia.noite)  { blocos[21].push({e:dia.noite.energia,  c:dia.noite.clareza}); }
+  });
+  const media = arr => arr.length ? arr.reduce((s,x) => s+x, 0)/arr.length : null;
+  return {
+    7:  { e: media(blocos[7].map(x=>x.e)),  c: media(blocos[7].map(x=>x.c))  },
+    14: { e: media(blocos[14].map(x=>x.e)), c: media(blocos[14].map(x=>x.c)) },
+    21: { e: media(blocos[21].map(x=>x.e)), c: media(blocos[21].map(x=>x.c)) },
+  };
+}
+
+function calcularMediaPorDia() {
+  const todos = carregar('ritmo_registros', {});
+  const dias = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const acum = dias.map(() => ({ soma:0, n:0 }));
+  Object.entries(todos).forEach(([data, dia]) => {
+    const dow = new Date(data + 'T00:00:00').getDay();
+    const vals = ['manha','tarde','noite'].filter(p=>dia[p]).map(p=>dia[p].energia);
+    if (vals.length) {
+      acum[dow].soma += vals.reduce((a,b)=>a+b,0)/vals.length;
+      acum[dow].n++;
+    }
+  });
+  return acum.map((a,i) => ({ dia: dias[i], media: a.n ? a.soma/a.n : null, n: a.n }));
+}
+
+function detectarPico(mediaPeriodo) {
+  const slots = [
+    { label: 'Manhã (7h)', hora: 7, val: mediaPeriodo[7].e },
+    { label: 'Tarde (14h)', hora: 14, val: mediaPeriodo[14].e },
+    { label: 'Noite (21h)', hora: 21, val: mediaPeriodo[21].e },
+  ].filter(s => s.val !== null);
+  if (!slots.length) return null;
+  return slots.reduce((best, s) => s.val > best.val ? s : best, slots[0]);
+}
+
+function detectarVale(mediaPeriodo) {
+  const slots = [
+    { label: 'Manhã (7h)', hora: 7, val: mediaPeriodo[7].e },
+    { label: 'Tarde (14h)', hora: 14, val: mediaPeriodo[14].e },
+    { label: 'Noite (21h)', hora: 21, val: mediaPeriodo[21].e },
+  ].filter(s => s.val !== null);
+  if (!slots.length) return null;
+  return slots.reduce((pior, s) => s.val < pior.val ? s : pior, slots[0]);
+}
+
+function gerarSvgCurva(mediaPeriodo) {
+  // SVG inline — 3 pontos (manhã, tarde, noite) com curva suave
+  const W = 400, H = 120, PAD = 24;
+  const xPositions = [PAD, W/2, W-PAD];
+  const labels = ['7h','14h','21h'];
+  const keys = [7, 14, 21];
+
+  const vals = keys.map(k => mediaPeriodo[k].e);
+  const hasData = vals.some(v => v !== null);
+  if (!hasData) return '<p style="color:var(--muted);text-align:center;padding:20px;font-size:0.82rem">Dados insuficientes ainda.</p>';
+
+  // Substitui null por interpolação simples
+  const filled = vals.map((v,i) => {
+    if (v !== null) return v;
+    const prev = vals.slice(0,i).reverse().find(x=>x!==null);
+    const next = vals.slice(i+1).find(x=>x!==null);
+    if (prev && next) return (prev+next)/2;
+    return prev || next || 5;
+  });
+
+  const minV = Math.max(0, Math.min(...filled) - 1);
+  const maxV = Math.min(10, Math.max(...filled) + 1);
+  const toY = v => PAD + (H - 2*PAD) * (1 - (v - minV)/(maxV - minV || 1));
+
+  const points = xPositions.map((x,i) => ({ x, y: toY(filled[i]), v: filled[i], real: vals[i] !== null }));
+
+  // Curva bezier suave
+  let path = `M ${points[0].x},${points[0].y}`;
+  for (let i=1; i<points.length; i++) {
+    const cp1x = (points[i-1].x + points[i].x)/2;
+    path += ` C ${cp1x},${points[i-1].y} ${cp1x},${points[i].y} ${points[i].x},${points[i].y}`;
+  }
+
+  // Área preenchida
+  let area = path + ` L ${points[points.length-1].x},${H} L ${points[0].x},${H} Z`;
+
+  // Linhas de grade
+  const grades = [2,4,6,8,10].map(v => {
+    const y = toY(v);
+    return `<line x1="${PAD}" y1="${y}" x2="${W-PAD}" y2="${y}" stroke="#d0d8f0" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="${PAD-4}" y="${y+4}" text-anchor="end" font-size="9" fill="#7080a8">${v}</text>`;
+  }).join('');
+
+  // Pontos e labels no eixo X
+  const dotsLabels = points.map((p,i) => `
+    <circle cx="${p.x}" cy="${p.y}" r="5" fill="${p.real ? '#2c3e7a' : '#9ab'}" stroke="white" stroke-width="2"/>
+    ${p.real ? `<text x="${p.x}" y="${p.y-10}" text-anchor="middle" font-size="10" font-weight="bold" fill="#2c3e7a">${filled[i].toFixed(1)}</text>` : ''}
+    <text x="${p.x}" y="${H+4}" text-anchor="middle" font-size="10" fill="#7080a8">${labels[i]}</text>
+  `).join('');
+
+  return `<svg viewBox="0 0 ${W} ${H+14}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:140px;display:block">
+    <defs>
+      <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2c3e7a" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#2c3e7a" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>
+    ${grades}
+    <path d="${area}" fill="url(#grad)"/>
+    <path d="${path}" fill="none" stroke="#2c3e7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${dotsLabels}
+  </svg>`;
+}
+
+function gerarBarrasSemana(mediaDia) {
+  const maxM = Math.max(...mediaDia.map(d => d.media || 0), 1);
+  const emojis = ['😴','😐','😊','😊','😊','😐','🔥'];
+  const cores = ['#7080a8','#5b7fc4','#3d5fc0','#3d5fc0','#3d5fc0','#5b7fc0','#2c3e7a'];
+
+  return mediaDia.map((d,i) => {
+    const pct = d.media ? (d.media / 10 * 100).toFixed(1) : 0;
+    const emoji = d.media
+      ? (d.media >= 7.5 ? '🔥' : d.media >= 5 ? '😊' : d.media >= 3 ? '😐' : '😴')
+      : '·';
+    const cor = d.media ? cores[i] : '#d0d8f0';
+    return `<div class="semana-row">
+      <div class="semana-dia">${d.dia}</div>
+      <div class="semana-bar-bg">
+        <div class="semana-bar-fill" style="width:${pct}%;background:${cor}"></div>
+      </div>
+      <div class="semana-val">${d.media ? d.media.toFixed(1) : '—'}</div>
+      <div class="semana-emoji">${d.n ? emoji : ''}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderInsights() {
+  const el = document.getElementById('insights-conteudo');
+  const dias = diasComRegistro();
+  const totalRegs = totalRegistros();
+
+  // ── Bloqueado (menos de 3 dias) ──────────────────────────────
+  if (dias < 3) {
+    el.innerHTML = `
+      <div class="card" style="text-align:center;padding:32px 20px">
+        <div class="ib-icon">📊</div>
+        <div class="ib-titulo">Coletando seus dados...</div>
+        <p class="ib-texto">Os primeiros padrões aparecem com <strong>3 dias</strong> de registros. Continue assim!</p>
+        <div class="ib-prog-bar"><div class="ib-prog-fill" style="width:${(dias/7*100).toFixed(0)}%"></div></div>
+        <p class="ib-prog-label">${dias} de 7 dias para análise completa</p>
+      </div>`;
+    return;
+  }
+
+  // ── Dados disponíveis ────────────────────────────────────────
+  const mediaPeriodo = calcularMediaPorPeriodo();
+  const mediaDia     = calcularMediaPorDia();
+  const pico         = detectarPico(mediaPeriodo);
+  const vale         = detectarVale(mediaPeriodo);
+
+  // Energia e clareza médias gerais
+  const todos = carregar('ritmo_registros', {});
+  let somaE=0, nE=0, somaC=0, nC=0, somaS=0, nS=0;
+  Object.values(todos).forEach(dia => {
+    ['manha','tarde','noite'].forEach(p => {
+      if (!dia[p]) return;
+      somaE+=dia[p].energia; nE++;
+      somaC+=dia[p].clareza; nC++;
+      somaS+=dia[p].social;  nS++;
+    });
+  });
+  const mediaE = nE ? (somaE/nE).toFixed(1) : '—';
+  const mediaC = nC ? (somaC/nC).toFixed(1) : '—';
+  const mediaS = nS ? (somaS/nS).toFixed(1) : '—';
+
+  // Melhor e pior dia da semana
+  const diasComDados = mediaDia.filter(d => d.n > 0);
+  const melhorDia = diasComDados.length ? diasComDados.reduce((b,d) => d.media>b.media?d:b, diasComDados[0]) : null;
+  const piorDia   = diasComDados.length ? diasComDados.reduce((b,d) => d.media<b.media?d:b, diasComDados[0]) : null;
+
+  // Alertas de progresso
+  const alertaProgresso = dias < 7
+    ? `<div style="background:var(--warn-bg);border:1px solid #f0d080;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:0.82rem;color:var(--warn)">
+         ⚠️ Com apenas ${dias} dias, os padrões são preliminares. Os insights ficam mais precisos após 7 dias.
+       </div>`
+    : '';
+
+  el.innerHTML = `
+    <div style="margin-bottom:12px">${alertaProgresso}</div>
+
+    <!-- Mini-resumo -->
+    <div class="card">
+      <div class="card-title">📊 Médias gerais (${totalRegs} registros)</div>
+      <div class="insights-mini-grid">
+        <div class="im-item"><div class="im-emoji">⚡</div><div class="im-val">${mediaE}</div><div class="im-label">Energia</div></div>
+        <div class="im-item"><div class="im-emoji">🧠</div><div class="im-val">${mediaC}</div><div class="im-label">Clareza</div></div>
+        <div class="im-item"><div class="im-emoji">👥</div><div class="im-val">${mediaS}</div><div class="im-label">Social</div></div>
+        <div class="im-item"><div class="im-emoji">📅</div><div class="im-val">${dias}/30</div><div class="im-label">Dias mapeados</div></div>
+      </div>
+    </div>
+
+    <!-- Curva de energia por período -->
+    <div class="card">
+      <div class="card-title">📈 Curva de energia — manhã · tarde · noite</div>
+      <div class="chart-wrap">${gerarSvgCurva(mediaPeriodo)}</div>
+      <div style="margin-top:14px">
+        ${pico ? `<div class="insight-destaque">
+          <div class="id-emoji">🔥</div>
+          <div>
+            <div class="id-label">Seu pico de energia</div>
+            <div class="id-valor">${pico.label}</div>
+            <div class="id-sub">Energia média: ${pico.val.toFixed(1)}/10 — Reserve seus trabalhos mais importantes para este horário.</div>
+          </div>
+        </div>` : ''}
+        ${vale ? `<div class="insight-destaque" style="background:linear-gradient(135deg,#fff8f0,#fff0f0)">
+          <div class="id-emoji">😴</div>
+          <div>
+            <div class="id-label">Seu vale de energia</div>
+            <div class="id-valor">${vale.label}</div>
+            <div class="id-sub">Energia média: ${vale.val.toFixed(1)}/10 — Prefira tarefas rotineiras ou pausas neste período.</div>
+          </div>
+        </div>` : ''}
+      </div>
+    </div>
+
+    <!-- Padrão semanal -->
+    <div class="card">
+      <div class="card-title">📅 Energia por dia da semana</div>
+      <div class="semana-barra-wrap">${gerarBarrasSemana(mediaDia)}</div>
+      ${melhorDia && piorDia && melhorDia.dia !== piorDia.dia ? `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+        <div class="insight-destaque" style="grid-column:1">
+          <div class="id-emoji">🏆</div>
+          <div>
+            <div class="id-label">Melhor dia</div>
+            <div class="id-valor">${melhorDia.dia}feira</div>
+            <div class="id-sub">Média ${melhorDia.media.toFixed(1)}/10</div>
+          </div>
+        </div>
+        <div class="insight-destaque" style="grid-column:2;background:linear-gradient(135deg,#fff8f0,#fff0f0)">
+          <div class="id-emoji">😓</div>
+          <div>
+            <div class="id-label">Dia mais difícil</div>
+            <div class="id-valor">${piorDia.dia}feira</div>
+            <div class="id-sub">Média ${piorDia.media.toFixed(1)}/10</div>
+          </div>
+        </div>
+      </div>` : ''}
+    </div>
+
+    <!-- Clareza mental por período -->
+    <div class="card">
+      <div class="card-title">🧠 Clareza mental por período</div>
+      <div class="semana-barra-wrap">
+        ${[{label:'Manhã  (7h)',k:7},{label:'Tarde  (14h)',k:14},{label:'Noite  (21h)',k:21}].map(s => {
+          const v = mediaPeriodo[s.k].c;
+          const pct = v ? (v/10*100).toFixed(1) : 0;
+          const cor = v >= 7 ? '#2c3e7a' : v >= 5 ? '#5b7fc4' : '#9ab0d0';
+          return `<div class="semana-row">
+            <div class="semana-dia" style="width:68px;font-size:0.7rem">${s.label}</div>
+            <div class="semana-bar-bg">
+              <div class="semana-bar-fill" style="width:${pct}%;background:${cor}"></div>
+            </div>
+            <div class="semana-val">${v ? v.toFixed(1) : '—'}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;line-height:1.5">
+        💡 Clareza alta = momento ideal para decisões, estudos e trabalho criativo.
+      </p>
+    </div>
+
+    ${gerarSecaoFlow()}
+
+    ${dias >= 7 ? `
+    <!-- Recomendação baseada nos dados -->
+    <div class="card" style="background:linear-gradient(135deg,var(--accent),var(--accent2));border:none">
+      <div style="color:white">
+        <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:rgba(255,255,255,0.7);margin-bottom:6px">💡 Recomendação personalizada</div>
+        ${pico ? `<p style="font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:8px;line-height:1.3">
+          Agende seu trabalho mais importante às <strong>${pico.label.split('(')[1]?.replace(')','') || pico.label}</strong>
+        </p>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.85);line-height:1.5">
+          Baseado nos seus ${totalRegs} registros, este é o momento em que você naturalmente tem mais energia e clareza mental.
+        </p>` : `<p style="font-size:0.88rem;color:rgba(255,255,255,0.9)">Continue registrando para receber recomendações personalizadas.</p>`}
+      </div>
+    </div>` : `
+    <div class="card" style="text-align:center;padding:20px">
+      <div style="font-size:1.6rem;margin-bottom:8px">📊</div>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.6">Com <strong>7 dias</strong> de dados você receberá uma recomendação personalizada baseada no seu padrão real.<br><br>Faltam <strong>${7-dias} dias</strong>.</p>
+    </div>`}
+  `;
+}
+
+
+
+// ═══════════════════════════════════════
+// FASE 4 — CRONÓTIPO REAL + CONQUISTAS + FLOW + NOTIFICAÇÕES
+// ═══════════════════════════════════════
+
+// ── ALGORITMO DE CRONÓTIPO PELOS DADOS ──────────────────────────
+function calcularCronotipoReal() {
+  const todos = carregar('ritmo_registros', {});
+  const dias = Object.keys(todos).length;
+  if (dias < 7) return null;
+
+  // Soma energia por período em todos os dias registrados
+  let manha = [], tarde = [], noite = [];
+  Object.values(todos).forEach(dia => {
+    if (dia.manha) manha.push(dia.manha.energia);
+    if (dia.tarde) tarde.push(dia.tarde.energia);
+    if (dia.noite) noite.push(dia.noite.energia);
+  });
+
+  const med = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 0;
+  const mM = med(manha), mT = med(tarde), mN = med(noite);
+
+  // Regras baseadas nos padrões de energia
+  const maxPeriodo = Math.max(mM, mT, mN);
+  const diferenca = maxPeriodo - Math.min(mM, mT, mN);
+
+  // Detecta bifásico: dois picos altos, vale no meio
+  const bifasico = mM >= 5.5 && mN >= 5.5 && mT < mM - 1 && mT < mN - 1;
+
+  if (bifasico) return 'epsilon';
+
+  // Detecta pico dominante
+  if (maxPeriodo === mM) {
+    return mM > 7 ? 'alfa' : 'beta';
+  } else if (maxPeriodo === mT) {
+    return mT > 6.5 ? 'beta' : 'gamma';
+  } else {
+    // Noite é o pico
+    if (mN - mM > 3) return 'delta';
+    return 'gamma';
+  }
+}
+
+function verificarEAtualizarCronotipoConfirmado() {
+  const dias = diasComRegistro();
+  const jaConfirmado = carregar('ritmo_cronotipo_confirmado', null);
+  const jaRevelado = carregar('ritmo_revelacao_feita', false);
+
+  if (dias >= 7 && !jaConfirmado) {
+    const tipoReal = calcularCronotipoReal();
+    if (tipoReal) {
+      salvar('ritmo_cronotipo_confirmado', tipoReal);
+      salvar('ritmo_data_confirmacao', new Date().toISOString().split('T')[0]);
+      // Revela apenas uma vez
+      if (!jaRevelado) {
+        setTimeout(() => mostrarRevelacao(tipoReal), 600);
+      }
+    }
+  } else if (dias >= 30 && jaConfirmado) {
+    // Re-confirma aos 30 dias com mais dados
+    const tipoAtualizado = calcularCronotipoReal();
+    if (tipoAtualizado && tipoAtualizado !== jaConfirmado) {
+      salvar('ritmo_cronotipo_confirmado', tipoAtualizado);
+      salvar('ritmo_data_confirmacao', new Date().toISOString().split('T')[0]);
+    }
+  }
+}
+
+function cronotipoAtivo() {
+  return carregar('ritmo_cronotipo_confirmado', null)
+      || carregar('ritmo_cronotipo_inicial', null);
+}
+
+function mostrarRevelacao(tipoReal) {
+  const ct = CRONOTIPOS[tipoReal];
+  if (!ct) return;
+  const tipoEstimado = carregar('ritmo_cronotipo_inicial', null);
+  const dias = diasComRegistro();
+
+  document.getElementById('rev-emoji').textContent = ct.emoji;
+  document.getElementById('rev-nome').textContent = ct.nome.toUpperCase();
+  document.getElementById('rev-sub').textContent = ct.subtipo;
+
+  let comparacao = '';
+  if (tipoEstimado && tipoEstimado !== tipoReal) {
+    const ctEst = CRONOTIPOS[tipoEstimado];
+    comparacao = `📊 <strong>Estimativa inicial:</strong> ${ctEst ? ctEst.nome : tipoEstimado}<br>
+    <span class="rev-diferente">🔄 Seus dados reais revelaram um cronótipo diferente!</span><br><br>
+    Os dados de ${dias} dias são mais precisos que o questionário inicial.`;
+  } else {
+    comparacao = `📊 <strong>Estimativa inicial:</strong> ${ct.nome}<br>
+    <span class="rev-igual">✓ Seus dados confirmam a estimativa inicial!</span><br><br>
+    Com ${dias} dias de registros, seu cronótipo está confirmado.`;
+  }
+  document.getElementById('rev-comparacao').innerHTML = comparacao;
+  document.getElementById('modal-revelacao').classList.add('open');
+  salvar('ritmo_revelacao_feita', true);
+
+  // Desbloqueia conquista
+  desbloquearConquista('ct_confirmado');
+}
+
+function fecharRevelacao() {
+  document.getElementById('modal-revelacao').classList.remove('open');
+  setPage('perfil', document.getElementById('bnav-perfil'));
+  renderPerfil();
+}
+
+// ── CONQUISTAS ────────────────────────────────────────────────────
+const CONQUISTAS_DEF = [
+  { id: 'primeiro_reg',   icon: '🌱', nome: 'Primeiro passo',     desc: 'Fez o primeiro registro' },
+  { id: 'dia_completo',   icon: '✅', nome: 'Dia completo',        desc: '3 registros em 1 dia' },
+  { id: 'streak3',        icon: '🔥', nome: '3 dias seguidos',     desc: 'Sequência de 3 dias' },
+  { id: 'streak7',        icon: '⚡', nome: 'Uma semana!',         desc: 'Sequência de 7 dias' },
+  { id: 'streak30',       icon: '🏅', nome: 'Um mês!',             desc: 'Sequência de 30 dias' },
+  { id: 'ct_confirmado',  icon: '🧬', nome: 'Cronótipo revelado',  desc: 'Cronótipo confirmado pelos dados' },
+  { id: 'flow_detectado', icon: '⚡', nome: 'Estado de flow',      desc: 'Primeiro flow registrado' },
+  { id: 'modulo1',        icon: '📖', nome: 'Estudante',           desc: 'Concluiu o primeiro módulo' },
+  { id: 'todos_modulos',  icon: '🎓', nome: 'Formado!',            desc: 'Todos os módulos concluídos' },
+];
+
+function conquistasDesbloqueadas() {
+  return carregar('ritmo_conquistas', {});
+}
+
+function desbloquearConquista(id) {
+  const atual = carregar('ritmo_conquistas', {});
+  if (atual[id]) return false; // já tinha
+  atual[id] = new Date().toISOString().split('T')[0];
+  salvar('ritmo_conquistas', atual);
+  const def = CONQUISTAS_DEF.find(c => c.id === id);
+  if (def) mostrarToast('🏆 Conquista: ' + def.nome + '!');
+  return true;
+}
+
+function verificarConquistas() {
+  const todos = carregar('ritmo_registros', {});
+  const totalRegs = totalRegistros();
+  const dias = diasComRegistro();
+  const streak = calcularStreak();
+  const modConcluidos = carregar('ritmo_modulos_concluidos', []);
+
+  if (totalRegs >= 1) desbloquearConquista('primeiro_reg');
+
+  // Dia completo
+  const temDiaCompleto = Object.values(todos).some(d => d.manha && d.tarde && d.noite);
+  if (temDiaCompleto) desbloquearConquista('dia_completo');
+
+  if (streak >= 3) desbloquearConquista('streak3');
+  if (streak >= 7) desbloquearConquista('streak7');
+  if (streak >= 30) desbloquearConquista('streak30');
+
+  // Flow detectado
+  const temFlow = Object.values(todos).some(d =>
+    (d.tarde && d.tarde.flow && d.tarde.flow !== 'Não') ||
+    (d.noite && d.noite.flow && d.noite.flow !== 'Não')
+  );
+  if (temFlow) desbloquearConquista('flow_detectado');
+
+  if (modConcluidos.length >= 1) desbloquearConquista('modulo1');
+  if (modConcluidos.length >= MODULOS.length) desbloquearConquista('todos_modulos');
+}
+
+function renderConquistas() {
+  const desbloqueadas = conquistasDesbloqueadas();
+  const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const html = CONQUISTAS_DEF.map(c => {
+    const ok = desbloqueadas[c.id];
+    let dataStr = '';
+    if (ok) {
+      const [y,m,d] = ok.split('-');
+      dataStr = `${d} ${meses[parseInt(m)-1]}`;
+    }
+    return `<div class="conquista-item ${ok ? 'desbloqueada' : ''}" title="${c.desc}">
+      <div class="cq-icon">${c.icon}</div>
+      <div class="cq-nome">${c.nome}</div>
+      ${ok ? `<div class="cq-data">${dataStr}</div>` : '<div class="cq-data">🔒</div>'}
+    </div>`;
+  }).join('');
+  const el = document.getElementById('conquistas-grid');
+  if (el) el.innerHTML = html;
+}
+
+// ── FLOW NOS INSIGHTS ─────────────────────────────────────────────
+function calcularFlows() {
+  const todos = carregar('ritmo_registros', {});
+  const contagem = { 'manhã': 0, 'tarde': 0, 'noite': 0 };
+  let total = 0;
+  Object.values(todos).forEach(dia => {
+    ['tarde','noite'].forEach(p => {
+      if (!dia[p] || !dia[p].flow || dia[p].flow === 'Não') return;
+      const f = dia[p].flow.toLowerCase();
+      if (f.includes('manhã')) { contagem['manhã']++; total++; }
+      else if (f.includes('tarde')) { contagem['tarde']++; total++; }
+      else if (f.includes('noite')) { contagem['noite']++; total++; }
+    });
+  });
+  return { contagem, total };
+}
+
+function gerarSecaoFlow() {
+  const { contagem, total } = calcularFlows();
+  if (total === 0) return '';
+
+  const max = Math.max(...Object.values(contagem), 1);
+  const melhor = Object.entries(contagem).reduce((b,[k,v]) => v>b[1]?[k,v]:b, ['',0]);
+
+  const linhas = Object.entries(contagem).map(([periodo, n]) => {
+    const pct = (n / max * 100).toFixed(0);
+    return `<div class="flow-row">
+      <div class="flow-periodo">${periodo.charAt(0).toUpperCase()+periodo.slice(1)}</div>
+      <div class="flow-bar-bg"><div class="flow-bar-fill" style="width:${pct}%"></div></div>
+      <div class="flow-count">${n}x</div>
+    </div>`;
+  }).join('');
+
+  return `
+    <div class="card">
+      <div class="card-title">⚡ Suas janelas de flow (${total} total)</div>
+      ${linhas}
+      ${melhor[1] > 0 ? `<div class="insight-destaque" style="margin-top:12px">
+        <div class="id-emoji">⚡</div>
+        <div>
+          <div class="id-label">Melhor janela para flow</div>
+          <div class="id-valor">${melhor[0].charAt(0).toUpperCase()+melhor[0].slice(1)}</div>
+          <div class="id-sub">Aconteceu ${melhor[1]}x. Reserve seus projetos mais importantes para este período.</div>
+        </div>
+      </div>` : ''}
+    </div>`;
+}
+
+// ── NOTIFICAÇÕES PUSH (Service Worker) ───────────────────────────
+async function solicitarNotificacoes() {
+  if (!('Notification' in window)) {
+    mostrarToast('Seu navegador não suporta notificações'); return;
+  }
+  if (Notification.permission === 'granted') {
+    mostrarToast('✅ Notificações já ativadas!'); return;
+  }
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') {
+    salvar('ritmo_notif_ativas', true);
+    mostrarToast('✅ Notificações ativadas!');
+    agendarNotificacoes();
+  } else {
+    mostrarToast('Permissão negada. Ative nas configurações do navegador.');
+  }
+}
+
+function agendarNotificacoes() {
+  // Web Push real exige backend. Aqui usamos a Notification API direta
+  // que funciona enquanto o app está aberto ou como PWA instalado.
+  // Para push verdadeiro (app fechado) precisaria de servidor — fora do escopo offline.
+  if (Notification.permission !== 'granted') return;
+  const feitos = registrosHoje();
+  const agora = new Date().getHours();
+  if (!feitos.manha && agora >= 7 && agora < 12) {
+    new Notification('Ritmo ⚡', { body: 'Hora do registro da manhã! (30 seg)', icon: 'icon-192.png' });
+  } else if (!feitos.tarde && agora >= 13 && agora < 16) {
+    new Notification('Ritmo ⚡', { body: 'Como está o seu dia? Registro da tarde.', icon: 'icon-192.png' });
+  } else if (!feitos.noite && agora >= 20 && agora < 23) {
+    new Notification('Ritmo ⚡', { body: 'Finalizando o dia? Último registro!', icon: 'icon-192.png' });
+  }
+}
+
+// ═══════════════════════════════════════
+// FASE 3 — MÓDULOS EDUCATIVOS
+// ═══════════════════════════════════════
+
+const MODULOS = [
+  {
+    id: 'M1',
+    icone: '🌍',
+    cor: '#dde3f8',
+    nome: 'O Básico',
+    subtitulo: 'Por que você vive no horário errado',
+    duracao: '5 min',
+    desbloqueio: 0,
+    slides: [
+      {
+        titulo: 'A Tirania do Horário Universal',
+        texto: `A sociedade industrial padronizou o tempo: <strong>9h–17h, segunda a sexta, acorde às 7h.</strong><br><br>Parece normal. Mas é uma construção histórica — não biológica.`
+      },
+      {
+        titulo: 'O Experimento do Bunker (1962)',
+        emoji: '🏚️',
+        texto: `O cientista Jürgen Aschoff colocou voluntários em um bunker subterrâneo <strong>sem relógios, sem luz solar</strong> por semanas.<br><br>Resultado chocante: cada pessoa desenvolveu um ciclo diferente. Alguns de 23h, alguns de 25h, um de quase 36h.<br><br><strong>Conclusão:</strong> não existe ritmo humano universal.`
+      },
+      {
+        titulo: 'Jet Lag Social — a epidemia invisível',
+        emoji: '✈️',
+        texto: `Você não precisa viajar para ter jet lag.<br><br>Se seu relógio interno diz <em>"durma às 2h, acorde às 10h"</em> mas a sociedade força <em>"durma às 23h, acorde às 6h"</em>, você vive com <strong>3–4h de defasagem permanente.</strong>`,
+        destaque: '70% da população tem cronótipo não alinhado com o horário padrão de trabalho.'
+      },
+      {
+        titulo: 'As consequências são reais',
+        texto: `Jet lag social crônico causa:<br><br><ul><li>📉 30–40% de queda na produtividade cognitiva</li><li>😰 60% mais risco de burnout</li><li>😴 Distúrbios de sono, ansiedade, depressão</li><li>⚖️ Desregulação metabólica e hormonal</li></ul>`,
+        destaque: 'Não é preguiça. Não é falta de disciplina. É dessincronização biológica.'
+      },
+      {
+        titulo: 'A boa notícia',
+        emoji: '💡',
+        texto: `A cronobiologia — ciência dos ritmos biológicos — mostra que é possível <strong>mapear seu ritmo único</strong> e redesenhar sua vida a partir dele.<br><br>É exatamente isso que o Ritmo faz.<br><br>Continue registrando e os próximos módulos vão te mostrar como usar esses dados na prática.`
+      }
+    ]
+  },
+  {
+    id: 'M2',
+    icone: '🧬',
+    cor: '#e8e4ff',
+    nome: 'Seus 6 Cronótipos',
+    subtitulo: 'Muito além de matutino vs noturno',
+    duracao: '7 min',
+    desbloqueio: 3,
+    slides: [
+      {
+        titulo: 'Dois tipos não bastam',
+        texto: `Os testes populares perguntam apenas: <em>"Você é matutino ou noturno?"</em><br><br>A cronobiologia real identifica <strong>pelo menos 6 padrões distintos</strong> — e você provavelmente se encaixa em nuances que esses testes ignoram.`
+      },
+      {
+        titulo: '🌅 Tipo Alfa — Matutino Clássico (15%)',
+        texto: `<strong>Pico:</strong> 6h–11h<br><strong>Sono ideal:</strong> 22h–6h<br><br>Cortisol sobe cedo, metabolismo acelera de manhã. Trabalho cognitivo profundo funciona melhor antes do almoço.<br><br>Exemplos naturais: cirurgiões, atletas de manhã, traders.`,
+        destaque: 'Se você acorda animado antes das 7h sem alarme, provavelmente é Alfa.'
+      },
+      {
+        titulo: '🌤️ Tipo Beta — Vespertino Padrão (35%)',
+        texto: `<strong>Picos:</strong> 10h–15h e 17h–20h<br><strong>Sono ideal:</strong> 23h30–7h30<br><br>O mais próximo do padrão social — mas não idêntico. Tem dois momentos de alta performance: fim da manhã e início da noite.`,
+        destaque: 'É o cronótipo mais comum, mas ainda assim diverge do horário padrão de trabalho.'
+      },
+      {
+        titulo: '🌆 Tipo Gamma — Noturno Moderado (25%)',
+        texto: `<strong>Picos:</strong> 14h–19h e 21h–1h<br><strong>Sono ideal:</strong> 1h–9h<br><br>Manhãs são biologicamente difíceis — não é preguiça. Criatividade e concentração máximas à tarde e início da noite.<br><br>Exemplos: programadores, designers, escritores.`,
+        destaque: 'Forçar trabalho criativo antes das 10h é como pedir para um Alfa ser produtivo às 2h.'
+      },
+      {
+        titulo: '🌙 Tipo Delta — Noturno Extremo (8%)',
+        texto: `<strong>Pico:</strong> 20h–4h<br><strong>Sono ideal:</strong> 3h–11h<br><br>Ritmo fortemente deslocado para a madrugada. Isso não é patologia — é variação genética legítima. A maioria dos Deltas passa a vida se sentindo "quebrada".`,
+        destaque: 'DSPD (síndrome da fase do sono atrasada) é frequentemente confundida com preguiça ou insônia.'
+      },
+      {
+        titulo: '☀️🌙 Tipo Epsilon — Bifásico (12%)',
+        texto: `<strong>Picos:</strong> 7h–10h e 17h–21h<br><strong>Sono:</strong> 7h noturno + sesta de 1–2h<br><br>Dois picos naturais com queda obrigatória 13h–16h. O corpo <em>exige</em> uma pausa no meio da tarde — comum geneticamente em culturas mediterrâneas.`,
+        destaque: 'Forçar trabalho entre 13h–16h não é disciplina. É desperdiçar seu ritmo natural.'
+      },
+      {
+        titulo: '⚡ Tipo Zeta — Ultradiano (5%)',
+        texto: `<strong>Ciclos:</strong> 90–120 minutos ao longo do dia<br><strong>Sono:</strong> Polifásico natural ou flexível<br><br>Múltiplos picos e vales ao longo do dia — sem um padrão de 24h dominante. Frequentemente diagnosticado erroneamente como TDAH.`,
+        destaque: 'O Zeta não é irregular — ele tem um ritmo ultradiano preciso que a maioria das estruturas ignora.'
+      }
+    ]
+  },
+  {
+    id: 'M3',
+    icone: '💼',
+    cor: '#d4eddf',
+    nome: 'Trabalho Otimizado',
+    subtitulo: 'Performance sem mais esforço',
+    duracao: '8 min',
+    desbloqueio: 7,
+    slides: [
+      {
+        titulo: 'A equação simples',
+        texto: `<strong>Deep Work</strong> (Cal Newport) + <strong>timing certo</strong> = resultado exponencial.<br><br>Fazer o trabalho certo no horário errado é como tentar correr contra o vento. O mesmo esforço produz uma fração do resultado.`
+      },
+      {
+        titulo: 'Três tipos de trabalho',
+        emoji: '📋',
+        texto: `Todo trabalho se enquadra em um de três tipos:<br><br><ul><li>🔴 <strong>Cognitivo profundo</strong> — programação, escrita, análise, decisões importantes</li><li>🟡 <strong>Colaborativo</strong> — reuniões, calls, negociações</li><li>🟢 <strong>Rotina</strong> — emails, organização, tarefas administrativas</li></ul>`,
+        destaque: 'Regra de ouro: trabalho cognitivo profundo sempre no seu pico. Nunca no vale.'
+      },
+      {
+        titulo: 'Antes vs Depois — Caso Real',
+        texto: `<strong>Antes (Tipo Gamma forçado em 9h–17h):</strong><br><ul><li>9h–12h: "trabalha" → 20min de output real</li><li>13h–17h: reuniões, emails</li><li>21h: finalmente acorda, culpa por assistir Netflix</li></ul><br><strong>Depois (alinhado):</strong><br><ul><li>10h–13h: admin leve</li><li>15h–19h: reuniões e colaboração</li><li>20h–1h: deep work no pico máximo</li></ul>`,
+        destaque: 'Horas trabalhadas: similar. Output real: 4x maior. Sensação de esforço: –70%.'
+      },
+      {
+        titulo: 'Negociando com seu empregador',
+        emoji: '🤝',
+        texto: `Se você não tem flexibilidade de horário, tente este argumento:<br><br><em>"Posso entregar 50–80% mais output se ajustar meu horário 3h. Proponho um experimento de 30 dias com métricas objetivas. Se não funcionar, volto ao horário anterior."</em>`,
+        destaque: 'Taxa de sucesso com essa abordagem: ~40%. Vale tentar — o risco é baixo, o ganho é alto.'
+      },
+      {
+        titulo: 'Quando não dá para mudar o horário',
+        texto: `Se seu horário é fixo e imutável:<br><br><ul><li>🏠 <strong>Remoto parcial:</strong> mesmo "disponível" 9h–17h, você controla quando realmente produz</li><li>☕ <strong>Ritualizar o início:</strong> criar uma rotina que acelera a chegada ao seu pico</li><li>😴 <strong>Sono estratégico:</strong> proteger o horário de sono que respeita seu cronótipo reduz o jet lag social</li></ul>`
+      }
+    ]
+  },
+  {
+    id: 'M4',
+    icone: '❤️',
+    cor: '#fde8e8',
+    nome: 'Relacionamentos',
+    subtitulo: 'Quando os relógios não batem',
+    duracao: '6 min',
+    desbloqueio: 14,
+    slides: [
+      {
+        titulo: 'O conflito mais invisível',
+        texto: `Casais brigam por <em>"você nunca quer conversar de manhã"</em> ou <em>"você some à noite"</em>.<br><br>Na maioria dos casos não é incompatibilidade de personalidade. É <strong>dessincronização temporal.</strong>`
+      },
+      {
+        titulo: 'Alfa + Gamma — guerra silenciosa',
+        emoji: '⚔️',
+        texto: `<strong>Alfa acorda 6h energizado:</strong> quer conversar, planejar o dia, ser produtivo juntos.<br><br><strong>Gamma é um zumbi até 10h:</strong> quer silêncio, café, não ser tocado.<br><br>Noite: Alfa morto às 21h, Gamma em seu pico. Zero overlap.<br><br>Resultado percebido: "Temos zero em comum."<br>Resultado real: <strong>dessincronização de cronótipo.</strong>`
+      },
+      {
+        titulo: 'Janelas de Sincronia',
+        texto: `A solução não é mudar o cronótipo — é mapear quando <strong>ambos</strong> têm energia moderada ou alta.<br><br><ul><li>Mapeie os picos dos dois</li><li>Identifique sobreposições — mesmo que sejam estreitas</li><li>Proteja essas janelas como se fossem compromissos de trabalho</li></ul>`,
+        destaque: 'Exemplo: Alfa tem energia moderada até 13h. Gamma já tem desde 12h. Janela: 12h–13h. Simples assim.'
+      },
+      {
+        titulo: 'Protocolo das Janelas Sagradas',
+        emoji: '🛡️',
+        texto: `<ul><li>Identifique <strong>3–5h por semana</strong> de sobreposição de energia</li><li>Use para: conversas profundas, intimidade, atividades juntos</li><li>Fora dessas janelas: <strong>coexistência respeitosa sem cobranças</strong></li></ul><br>Parece pouco. Mas 1h de conexão real vale mais que 8h de coexistência ressentida.`,
+        destaque: 'Satisfação relacional +60% em casais que aplicam este protocolo.'
+      },
+      {
+        titulo: 'Para os outros relacionamentos',
+        texto: `O mesmo princípio vale para amigos, família e colegas de trabalho:<br><br><ul><li>🤝 Reuniões importantes: agendar na sobreposição de picos</li><li>📱 Não cobrar resposta imediata de quem tem cronótipo diferente</li><li>👨‍👩‍👧 Com filhos adolescentes: entender que o shift noturno deles é biológico, não rebeldia</li></ul>`
+      }
+    ]
+  },
+  {
+    id: 'M5',
+    icone: '🏃',
+    cor: '#e8f5e9',
+    nome: 'Saúde & Sono',
+    subtitulo: 'Timing muda tudo',
+    duracao: '8 min',
+    desbloqueio: 21,
+    slides: [
+      {
+        titulo: 'O que você come importa. Quando você come, também.',
+        texto: `A cronobiologia mostra que o metabolismo <strong>não é constante ao longo do dia</strong>.<br><br>A mesma refeição processada de forma diferente dependendo do horário — em termos de insulina, gordura armazenada e energia disponível.`
+      },
+      {
+        titulo: 'Alimentação por cronótipo',
+        emoji: '🍽️',
+        texto: `<strong>Matutinos (Alfa/Beta):</strong><br><ul><li>Refeição principal: 7h–9h</li><li>Jantar leve antes das 18h</li><li>Jejum noturno longo funciona bem</li></ul><br><strong>Noturnos (Gamma/Delta):</strong><br><ul><li>Refeição principal: 13h–15h</li><li>Jantar moderado 20h–21h (metabolismo ainda ativo)</li><li>Café da manhã forçado = desconforto real</li></ul>`,
+        destaque: '"Café da manhã é a refeição mais importante" é verdade apenas para matutinos.'
+      },
+      {
+        titulo: 'Exercício no momento certo',
+        texto: `A temperatura corporal core correlaciona com performance atlética.<br><br><ul><li>🌡️ Temperatura no pico (16h–20h para maioria) → força e resistência máximas</li><li>🌡️ Temperatura baixa (manhã) → maior flexibilidade, menor força</li></ul><br>Mas isso varia por cronótipo! Um Alfa pode treinar força às 9h. Um Delta tem pico de força às 22h.`,
+        destaque: 'Treinar no horário errado não é apenas menos eficiente — aumenta risco de lesão.'
+      },
+      {
+        titulo: 'A Luz — o zeitgeber mais poderoso',
+        emoji: '💡',
+        texto: `<em>Zeitgeber</em> = "doador de tempo" — sinal externo que sincroniza o relógio interno.<br><br><strong>Luz azul forte (5000K, 1000+ lux):</strong> sinaliza "dia" ao cérebro → suprime melatonina<br><br><strong>Luz quente (2700K, &lt;300 lux):</strong> sinaliza "noite" → estimula melatonina`,
+        destaque: 'Hack simples: depois das 20h, use apenas luz quente e evite telas brilhantes. Seu sono melhora em dias.'
+      },
+      {
+        titulo: 'Sono: qualidade > quantidade',
+        texto: `<ul><li>😴 <strong>Hora de dormir no seu cronótipo:</strong> sono profundo aumenta 20–30%</li><li>🌡️ <strong>Quarto frio (16–19°C):</strong> temperatura corporal precisa cair para iniciar o sono</li><li>🛁 <strong>Banho quente antes de dormir:</strong> contra-intuitivo, mas o rebote térmico ajuda</li><li>📱 <strong>Telas 1h antes:</strong> mesmo com filtro azul, a estimulação mental atrasa o sono</li></ul>`
+      }
+    ]
+  },
+  {
+    id: 'M6',
+    icone: '🚀',
+    cor: '#fff3cd',
+    nome: 'Seu Plano de 90 Dias',
+    subtitulo: 'Implementando na vida real',
+    duracao: '10 min',
+    desbloqueio: 30,
+    slides: [
+      {
+        titulo: 'Parabéns — 30 dias de mapeamento',
+        emoji: '🎉',
+        texto: `Você completou algo que a maioria das pessoas nunca faz: <strong>observar seu próprio ritmo biológico com dados reais.</strong><br><br>O que você tem agora é um ativo — informação sobre quando você naturalmente funciona melhor.`
+      },
+      {
+        titulo: 'Os 3 níveis de implementação',
+        texto: `<strong>Nível 1 — Sem mudar nada externo:</strong><br>Reserve trabalho cognitivo para seus picos. Emails e rotina para os vales.<br><br><strong>Nível 2 — Ajustes de estilo de vida:</strong><br>Horários de refeição, exercício e luz alinhados ao cronótipo.<br><br><strong>Nível 3 — Redesenho estrutural:</strong><br>Negociar horário de trabalho, mudança de carreira, rotina radicalmente diferente.`,
+        destaque: 'Comece pelo nível 1. Resultados em dias. Nível 3 pode esperar — exige mais planejamento.'
+      },
+      {
+        titulo: 'Dias 1–30: Mapeamento (feito ✓)',
+        texto: `Você já fez isso. Seus dados revelaram:<br><br><ul><li>⚡ Quando sua energia é naturalmente alta</li><li>😴 Quando ela naturalmente cai</li><li>🧠 Seu período de maior clareza mental</li><li>📅 Quais dias da semana você funciona melhor</li></ul>`
+      },
+      {
+        titulo: 'Dias 31–60: Redesenho gradual',
+        emoji: '🔧',
+        texto: `<ul><li><strong>Semana 1:</strong> Proteja apenas 1 bloco diário no seu pico para trabalho importante</li><li><strong>Semana 2:</strong> Ajuste horário de refeição principal para seu pico metabólico</li><li><strong>Semana 3:</strong> Otimize a luz da sua casa/escritório no período noturno</li><li><strong>Semana 4:</strong> Avalie e documente — o que melhorou?</li></ul>`
+      },
+      {
+        titulo: 'Dias 61–90: Otimização',
+        texto: `<ul><li>📊 Compare seu bem-estar com os primeiros 30 dias</li><li>💬 Se tiver parceiro, compartilhe seu cronótipo e mapeiem juntos as janelas de sincronia</li><li>💼 Considere a conversa com seu empregador sobre flexibilidade</li><li>🔄 Continue registrando — padrões sazonais surgem em 90+ dias</li></ul>`,
+        destaque: 'Meta realista: +30% em pelo menos 2 métricas (produtividade, sono ou bem-estar) em 90 dias.'
+      },
+      {
+        titulo: 'Você terminou o curso 🎓',
+        emoji: '🏆',
+        texto: `Você agora sabe:<br><br><ul><li>🧬 O que é jet lag social e por que afeta 70% das pessoas</li><li>📊 Seu cronótipo baseado em dados reais</li><li>💼 Como otimizar trabalho, relacionamentos e saúde pelo seu ritmo</li><li>🗺️ Um plano concreto de 90 dias</li></ul><br><strong>Continue registrando.</strong> Quanto mais dados, mais preciso o mapa.`
+      }
+    ]
+  }
+];
+
+let moduloAtual = null;
+let slideAtual = 0;
+let modulosConcluidos = carregar('ritmo_modulos_concluidos', []);
+
+function renderAprenda() {
+  const el = document.getElementById('aprenda-conteudo');
+  const dias = diasComRegistro();
+
+  const itens = MODULOS.map(m => {
+    const bloqueado = dias < m.desbloqueio;
+    const concluido = modulosConcluidos.includes(m.id);
+    const diasFaltam = m.desbloqueio - dias;
+
+    let badge, badgeClass;
+    if (concluido)       { badge = '✓ Concluído'; badgeClass = 'badge-feito'; }
+    else if (bloqueado)  { badge = `Dia ${m.desbloqueio}`; badgeClass = 'badge-lock'; }
+    else                 { badge = 'Ler agora'; badgeClass = 'badge-livre'; }
+
+    const progSlides = concluido ? 100 : 0;
+
+    return `<div class="modulo-card ${bloqueado ? 'bloqueado' : ''}"
+      onclick="${bloqueado ? 'mostrarToast("🔒 Disponível no dia ' + m.desbloqueio + ' de registros")' : 'abrirModulo('' + m.id + '')'}">
+      <div class="modulo-topo">
+        <div class="modulo-icone" style="background:${m.cor}">${m.icone}</div>
+        <div class="modulo-info">
+          <div class="modulo-nome">${m.nome}</div>
+          <div class="modulo-meta">${m.subtitulo} · ${m.duracao}</div>
+        </div>
+        <div class="modulo-badge ${badgeClass}">${badge}</div>
+      </div>
+      <div class="modulo-prog-bar">
+        <div class="modulo-prog-fill" style="width:${progSlides}%"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const concluidos = modulosConcluidos.length;
+  const disponiveis = MODULOS.filter(m => dias >= m.desbloqueio).length;
+
+  el.innerHTML = `
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-title">📚 Módulos de aprendizado</div>
+      <div style="display:flex;gap:14px;align-items:center">
+        <div style="flex:1">
+          <div class="prog-topo"><span class="prog-label">Concluídos</span><span class="prog-num">${concluidos} / ${MODULOS.length}</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="width:${(concluidos/MODULOS.length*100).toFixed(0)}%"></div></div>
+        </div>
+        <div style="text-align:center;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:8px 14px">
+          <div style="font-weight:700;font-size:1.1rem;color:var(--accent)">${disponiveis}</div>
+          <div style="font-size:0.62rem;color:var(--muted);font-weight:700;text-transform:uppercase">Disponíveis</div>
+        </div>
+      </div>
+    </div>
+    ${itens}
+    <div style="text-align:center;padding:8px 0 4px;font-size:0.75rem;color:var(--muted)">
+      Módulos desbloqueiam conforme você registra mais dias.<br>
+      Dia 3 · Dia 7 · Dia 14 · Dia 21 · Dia 30
+    </div>`;
+}
+
+function abrirModulo(id) {
+  moduloAtual = MODULOS.find(m => m.id === id);
+  if (!moduloAtual) return;
+  slideAtual = 0;
+  document.getElementById('mm-icone').textContent = moduloAtual.icone;
+  document.getElementById('mm-titulo').textContent = moduloAtual.nome;
+  renderSlide();
+  document.getElementById('modal-modulo').classList.add('open');
+}
+
+function renderSlide() {
+  const m = moduloAtual;
+  const total = m.slides.length;
+  const s = m.slides[slideAtual];
+  const pct = ((slideAtual + 1) / total * 100).toFixed(0);
+
+  document.getElementById('mm-prog').style.width = pct + '%';
+
+  let conteudo = `
+    <div class="mm-slide active">
+      <div class="mm-slide-num">${slideAtual + 1} de ${total}</div>
+      <div class="mm-slide-titulo">${s.titulo}</div>
+      ${s.emoji ? `<div class="mm-slide-emoji-grande">${s.emoji}</div>` : ''}
+      <div class="mm-slide-texto">${s.texto}</div>
+      ${s.destaque ? `<div class="mm-slide-destaque">${s.destaque}</div>` : ''}
+    </div>`;
+  document.getElementById('mm-body').innerHTML = conteudo;
+
+  // Footer
+  const ultimo = slideAtual === total - 1;
+  let footer = '';
+  if (slideAtual > 0) footer += `<button class="btn-mm-ant" onclick="slideAnterior()">← Voltar</button>`;
+  if (!ultimo)  footer += `<button class="btn-mm-prox" onclick="proximoSlide()">Próximo →</button>`;
+  else          footer += `<button class="btn-mm-concluir" onclick="concluirModulo()">✓ Concluir módulo</button>`;
+  document.getElementById('mm-footer').innerHTML = footer;
+
+  // Scroll ao topo do body
+  document.getElementById('mm-body').scrollTop = 0;
+}
+
+function proximoSlide() {
+  if (slideAtual < moduloAtual.slides.length - 1) {
+    slideAtual++;
+    renderSlide();
+  }
+}
+
+function slideAnterior() {
+  if (slideAtual > 0) {
+    slideAtual--;
+    renderSlide();
+  }
+}
+
+function concluirModulo() {
+  if (!modulosConcluidos.includes(moduloAtual.id)) {
+    modulosConcluidos.push(moduloAtual.id);
+    salvar('ritmo_modulos_concluidos', modulosConcluidos);
+  }
+  fecharModulo();
+  mostrarToast('🎉 Módulo concluído!');
+  renderAprenda();
+}
+
+function fecharModulo() {
+  document.getElementById('modal-modulo').classList.remove('open');
+}
+
+function toggleHistorico() {
+  const toggle = document.getElementById('hist-toggle');
+  const corpo = document.getElementById('hist-corpo');
+  const aberto = corpo.classList.contains('aberto');
+  if (aberto) {
+    toggle.classList.remove('aberto');
+    corpo.classList.remove('aberto');
+  } else {
+    toggle.classList.add('aberto');
+    corpo.classList.add('aberto');
+    renderHistorico();
+  }
+}
+
+// ═══════════════════════════════════════
+// NAVEGAÇÃO
+// ═══════════════════════════════════════
+function setPage(page, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  btn.classList.add('active');
+}
+function fecharModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+function mostrarToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2200);
+}
+
+// ═══════════════════════════════════════
+// AD
+// ═══════════════════════════════════════
+function abrirAd() {
+  document.getElementById('ad-modal').classList.add('open');
+  let n=5;
+  const t=document.getElementById('ad-timer'), b=document.getElementById('btn-fechar-ad');
+  t.textContent=n; b.disabled=true; b.textContent='AGUARDE...';
+  const iv=setInterval(()=>{ n--; t.textContent=n; if(n<=0){clearInterval(iv);b.disabled=false;b.textContent='✅ OBRIGADO! FECHAR';}},1000);
+}
+function fecharAd() { document.getElementById('ad-modal').classList.remove('open'); }
+function abrirDoacao() { alert('Em breve: página de contribuição voluntária.\n\nObrigado por querer apoiar! ❤️'); }
+
+// ═══════════════════════════════════════
+// INICIALIZAÇÃO
+// ═══════════════════════════════════════
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+
+// Inicializar sliders
+['energia','clareza','social'].forEach(n => atualizarSlider(n, 5));
+
+// Verificar se já fez onboarding
+if (carregar('ritmo_onboarding_feito', false)) {
+  document.getElementById('tela-onboarding').style.display = 'none';
+}
+if (!carregar('ritmo_inicio', null) && carregar('ritmo_onboarding_feito', false)) {
+  salvar('ritmo_inicio', new Date().toISOString().split('T')[0]);
+}
+
+atualizarUI();
+</script>
+</body>
+</html>
