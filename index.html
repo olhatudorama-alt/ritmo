@@ -2283,29 +2283,28 @@ function renderAprenda() {
   const itens = MODULOS.map(m => {
     const bloqueado = dias < m.desbloqueio;
     const concluido = modulosConcluidos.includes(m.id);
-    const diasFaltam = m.desbloqueio - dias;
 
     let badge, badgeClass;
     if (concluido)       { badge = '✓ Concluído'; badgeClass = 'badge-feito'; }
-    else if (bloqueado)  { badge = `Dia ${m.desbloqueio}`; badgeClass = 'badge-lock'; }
+    else if (bloqueado)  { badge = 'Dia ' + m.desbloqueio; badgeClass = 'badge-lock'; }
     else                 { badge = 'Ler agora'; badgeClass = 'badge-livre'; }
 
     const progSlides = concluido ? 100 : 0;
+    const cardClass = 'modulo-card' + (bloqueado ? ' bloqueado' : '');
+    const dataId = bloqueado ? '' : ('data-modulo="' + m.id + '"');
+    const dataDia = bloqueado ? ('data-dia="' + m.desbloqueio + '"') : '';
 
-    return `<div class="modulo-card ${bloqueado ? 'bloqueado' : ''}"
-      onclick="${bloqueado ? 'mostrarToast("🔒 Disponível no dia ' + m.desbloqueio + ' de registros")' : 'abrirModulo('' + m.id + '')'}">
-      <div class="modulo-topo">
-        <div class="modulo-icone" style="background:${m.cor}">${m.icone}</div>
-        <div class="modulo-info">
-          <div class="modulo-nome">${m.nome}</div>
-          <div class="modulo-meta">${m.subtitulo} · ${m.duracao}</div>
-        </div>
-        <div class="modulo-badge ${badgeClass}">${badge}</div>
-      </div>
-      <div class="modulo-prog-bar">
-        <div class="modulo-prog-fill" style="width:${progSlides}%"></div>
-      </div>
-    </div>`;
+    return '<div class="' + cardClass + '" ' + dataId + ' ' + dataDia + ' onclick="clicouModulo(this)">'
+      + '<div class="modulo-topo">'
+      + '<div class="modulo-icone" style="background:' + m.cor + '">' + m.icone + '</div>'
+      + '<div class="modulo-info">'
+      + '<div class="modulo-nome">' + m.nome + '</div>'
+      + '<div class="modulo-meta">' + m.subtitulo + ' · ' + m.duracao + '</div>'
+      + '</div>'
+      + '<div class="modulo-badge ' + badgeClass + '">' + badge + '</div>'
+      + '</div>'
+      + '<div class="modulo-prog-bar"><div class="modulo-prog-fill" style="width:' + progSlides + '%"></div></div>'
+      + '</div>';
   }).join('');
 
   const concluidos = modulosConcluidos.length;
@@ -2330,6 +2329,16 @@ function renderAprenda() {
       Módulos desbloqueiam conforme você registra mais dias.<br>
       Dia 3 · Dia 7 · Dia 14 · Dia 21 · Dia 30
     </div>`;
+}
+
+function clicouModulo(el) {
+  const modId = el.getAttribute('data-modulo');
+  const dia = el.getAttribute('data-dia');
+  if (!modId) {
+    mostrarToast('🔒 Disponível no dia ' + dia + ' de registros');
+    return;
+  }
+  abrirModulo(modId);
 }
 
 function abrirModulo(id) {
